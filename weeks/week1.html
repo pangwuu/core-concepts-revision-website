@@ -5,32 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Week 1: Representing Text - COMP5046</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .embedding-viz {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
-        .one-hot {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 2px;
-        }
-        .bit {
-            width: 20px;
-            height: 20px;
-            background: #eee;
-            border: 1px solid #ccc;
-        }
-        .bit.active { background: var(--primary); }
-        .arrow { font-size: 2rem; color: var(--secondary); }
-        .vector {
-            background: #f1f5f9;
-            padding: 0.5rem;
-            border-radius: 4px;
-            font-family: monospace;
-        }
-    </style>
+    
 </head>
 <body>
 
@@ -54,27 +29,7 @@
                 </ul>
             </section>
 
-            <section>
-                <h2>Visualisation: One-Hot vs. Embeddings</h2>
-                <div class="viz-container">
-                    <div class="embedding-viz">
-                        <div>
-                            <p><small>One-Hot (Sparse)</small></p>
-                            <div class="one-hot">
-                                <div class="bit"></div><div class="bit"></div><div class="bit active"></div><div class="bit"></div><div class="bit"></div>
-                                <div class="bit"></div><div class="bit active"></div><div class="bit"></div><div class="bit"></div><div class="bit"></div>
-                            </div>
-                        </div>
-                        <div class="arrow">→</div>
-                        <div>
-                            <p><small>Embedding (Dense)</small></p>
-                            <div class="vector">[0.24, -0.15, 0.88, 0.42]</div>
-                            <div class="vector">[-0.12, 0.67, 0.33, -0.05]</div>
-                        </div>
-                    </div>
-                </div>
-                <p><small>Embeddings capture semantic similarity by placing related words closer together in the vector space.</small></p>
-            </section>
+            
         </div>
 
         <aside class="resources-section">

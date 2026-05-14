@@ -114,18 +114,6 @@ header h1 {
     }
 }
 
-.viz-container {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 0.75rem;
-    padding: 2rem;
-    margin-bottom: 2rem;
-    min-height: 200px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
 .resources-section {
     background: #f1f5f9;
     border-radius: 0.75rem;
@@ -153,12 +141,4 @@ header h1 {
 .resource-icon {
     margin-right: 0.75rem;
     width: 20px;
-}
-
-/* Visualization Styles */
-.viz-box {
-    border: 2px solid var(--primary);
-    padding: 1rem;
-    border-radius: 4px;
-    text-align: center;
 }

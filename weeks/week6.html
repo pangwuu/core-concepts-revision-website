@@ -5,20 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Week 6: Transformer - COMP5046</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .attention-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 30px);
-            gap: 2px;
-        }
-        .cell {
-            width: 30px;
-            height: 30px;
-            background: #eee;
-        }
-        .cell.high { background: var(--primary); opacity: 0.8; }
-        .cell.medium { background: var(--primary); opacity: 0.4; }
-    </style>
+    
 </head>
 <body>
 
@@ -42,18 +29,7 @@
                 </ul>
             </section>
 
-            <section>
-                <h2>Visualisation: Self-Attention Matrix</h2>
-                <div class="viz-container">
-                    <div class="attention-grid">
-                        <div class="cell high"></div><div class="cell medium"></div><div class="cell"></div><div class="cell"></div>
-                        <div class="cell medium"></div><div class="cell high"></div><div class="cell"></div><div class="cell"></div>
-                        <div class="cell"></div><div class="cell"></div><div class="cell high"></div><div class="cell medium"></div>
-                        <div class="cell"></div><div class="cell"></div><div class="cell medium"></div><div class="cell high"></div>
-                    </div>
-                </div>
-                <p><small>Darker cells represent higher attention weights between tokens in the sequence.</small></p>
-            </section>
+            
         </div>
 
         <aside class="resources-section">

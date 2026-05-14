@@ -5,35 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Week 3: Nonlinear Models & RNNs - COMP5046</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .rnn-unrolled {
-            display: flex;
-            gap: 1.5rem;
-            align-items: center;
-        }
-        .cell {
-            border: 2px solid var(--primary);
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            position: relative;
-        }
-        .cell::before {
-            content: 'x';
-            position: absolute;
-            bottom: -30px;
-            color: var(--secondary);
-        }
-        .cell::after {
-            content: 'y';
-            position: absolute;
-            top: -30px;
-            color: var(--accent);
-        }
-    </style>
+    
 </head>
 <body>
 
@@ -57,21 +29,7 @@
                 </ul>
             </section>
 
-            <section>
-                <h2>Visualisation: Unrolled RNN</h2>
-                <div class="viz-container">
-                    <div class="rnn-unrolled">
-                        <div class="cell">h₁</div>
-                        <div class="arrow">→</div>
-                        <div class="cell">h₂</div>
-                        <div class="arrow">→</div>
-                        <div class="cell">h₃</div>
-                        <div class="arrow">→</div>
-                        <div class="cell">h₄</div>
-                    </div>
-                </div>
-                <p><small>The hidden state <i>h</i> is updated at each step, taking the previous state and current input <i>x</i>.</small></p>
-            </section>
+            
         </div>
 
         <aside class="resources-section">
