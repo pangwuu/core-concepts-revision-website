@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMP5046 Revision Website</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            background: var(--white);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            padding: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-color: var(--accent-color);
+        }
+
+        .card i {
+            margin-right: 1rem;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .card span {
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            section { padding: 1.5rem; }
+        }
+    </style>
+    <!-- Simple icon placeholder since we are in 1 file -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header>
+    <h1>COMP5046 Core Concepts Revision</h1>
+    <p>Lectures, Quizzes, and Exam Materials</p>
+</header>
+
+<div class="container">
+    <section id="lectures">
+        <h2>Lecture Slides & Notes</h2>
+        <div class="grid">
+            <a href="lecture-1_comp5046-2026_notes.pdf" class="card"><span>Lecture 1: Notes</span></a>
+            <a href="lecture-2_comp5046-2026_notes.pdf" class="card"><span>Lecture 2: Notes</span></a>
+            <a href="lecture-3_comp5046-2026_slides.pdf" class="card"><span>Lecture 3: Slides</span></a>
+            <a href="lecture-4_comp5046-2026_handout.pdf" class="card"><span>Lecture 4: Handout</span></a>
+            <a href="lecture-5_comp5046-2026_handout.pdf" class="card"><span>Lecture 5: Handout</span></a>
+            <a href="lecture-6_comp5046-2026_handout.pdf" class="card"><span>Lecture 6: Handout</span></a>
+            <a href="lecture-7_comp5046-2026_handout.pdf" class="card"><span>Lecture 7: Handout</span></a>
+            <a href="lecture-8_comp5046-2026_handout.pdf" class="card"><span>Lecture 8: Handout</span></a>
+            <a href="lecture-9_comp5046-2026_handout.pdf" class="card"><span>Lecture 9: Handout</span></a>
+            <a href="lecture-10_comp5046-2026_handout.pdf" class="card"><span>Lecture 10: Handout</span></a>
+            <a href="lecture-11_comp5046-2026_handout.pdf" class="card"><span>Lecture 11: Handout</span></a>
+        </div>
+    </section>
+
+    <section id="quizzes">
+        <h2>Topic by Topic Quizzes</h2>
+        <div class="grid">
+            <a href="topic%20by%20topic%20quiz/lec01_representing_text.pdf" class="card"><span>Quiz 1: Representing Text</span></a>
+            <a href="topic%20by%20topic%20quiz/lec02_foundation_nlp_systems.pdf" class="card"><span>Quiz 2: Foundation NLP Systems</span></a>
+            <a href="topic%20by%20topic%20quiz/lec03_nonlinear_models_rnns.pdf" class="card"><span>Quiz 3: Nonlinear Models & RNNs</span></a>
+            <a href="topic%20by%20topic%20quiz/lec04_inference_search.pdf" class="card"><span>Quiz 4: Inference & Search</span></a>
+            <a href="topic%20by%20topic%20quiz/lec05_encoder_decoder.pdf" class="card"><span>Quiz 5: Encoder-Decoder</span></a>
+            <a href="topic%20by%20topic%20quiz/lec06_transformer.pdf" class="card"><span>Quiz 6: Transformer</span></a>
+            <a href="topic%20by%20topic%20quiz/lec07_large_language_models.pdf" class="card"><span>Quiz 7: Large Language Models</span></a>
+            <a href="topic%20by%20topic%20quiz/lec08_annotation_crowdsourcing.pdf" class="card"><span>Quiz 8: Annotation & Crowdsourcing</span></a>
+            <a href="topic%20by%20topic%20quiz/lec09_in_context_learning_rag.pdf" class="card"><span>Quiz 9: In-Context Learning & RAG</span></a>
+            <a href="topic%20by%20topic%20quiz/lec10_rl_alignment.pdf" class="card"><span>Quiz 10: RL & Alignment</span></a>
+            <a href="topic%20by%20topic%20quiz/lec11_agents.pdf" class="card"><span>Quiz 11: Agents</span></a>
+        </div>
+    </section>
+
+    <section id="exams">
+        <h2>Exam Materials</h2>
+        <div class="grid">
+            <a href="files/exam1.pdf" class="card"><span>Exam 1</span></a>
+            <a href="files/exam2.pdf" class="card"><span>Exam 2</span></a>
+            <a href="files/exam3.pdf" class="card"><span>Exam 3</span></a>
+            <a href="files/exam4.pdf" class="card"><span>Exam 4</span></a>
+            <a href="files/exam5.pdf" class="card"><span>Exam 5</span></a>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>&copy; 2026 COMP5046 Revision Guide</p>
+</footer>
+
+</body>
+</html>
