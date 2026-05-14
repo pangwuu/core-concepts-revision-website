@@ -9,8 +9,11 @@
 <body>
 
 <header>
-    <div class="container">
+    <div class="container header-content">
         <h1>COMP5046 Revision Hub</h1>
+        <button id="download-all-btn" class="btn-download" onclick="downloadAllResources()">
+            <span style="margin-right: 0.5rem;">📥</span> Download All Resources
+        </button>
     </div>
 </header>
 
@@ -119,6 +122,75 @@
 <footer style="margin-top: 4rem; text-align: center; color: var(--text-muted); padding-bottom: 2rem;">
     <p>&copy; 2026 COMP5046 Revision Guide</p>
 </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+<script>
+    async function downloadAllResources() {
+        // 10% chance of rickroll
+        if (Math.random() < 0.1) {
+            window.location.href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+            return;
+        }
+
+        const btn = document.getElementById('download-all-btn');
+        const originalText = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span style="margin-right: 0.5rem;">⏳</span> Preparing...';
+
+        const resources = [
+            'lecture-1_comp5046-2026_notes.pdf',
+            'lecture-2_comp5046-2026_notes.pdf',
+            'lecture-3_comp5046-2026_slides.pdf',
+            'lecture-4_comp5046-2026_handout.pdf',
+            'lecture-5_comp5046-2026_handout.pdf',
+            'lecture-6_comp5046-2026_handout.pdf',
+            'lecture-7_comp5046-2026_handout.pdf',
+            'lecture-8_comp5046-2026_handout.pdf',
+            'lecture-9_comp5046-2026_handout.pdf',
+            'lecture-10_comp5046-2026_handout.pdf',
+            'lecture-11_comp5046-2026_handout.pdf',
+            'topic by topic quiz/lec01_representing_text.pdf',
+            'topic by topic quiz/lec02_foundation_nlp_systems.pdf',
+            'topic by topic quiz/lec03_nonlinear_models_rnns.pdf',
+            'topic by topic quiz/lec04_inference_search.pdf',
+            'topic by topic quiz/lec05_encoder_decoder.pdf',
+            'topic by topic quiz/lec06_transformer.pdf',
+            'topic by topic quiz/lec07_large_language_models.pdf',
+            'topic by topic quiz/lec08_annotation_crowdsourcing.pdf',
+            'topic by topic quiz/lec09_in_context_learning_rag.pdf',
+            'topic by topic quiz/lec10_rl_alignment.pdf',
+            'topic by topic quiz/lec11_agents.pdf',
+            'files/exam1.pdf',
+            'files/exam2.pdf',
+            'files/exam3.pdf',
+            'files/exam4.pdf',
+            'files/exam5.pdf'
+        ];
+
+        const zip = new JSZip();
+
+        try {
+            await Promise.all(resources.map(async (url) => {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error(`Failed to fetch ${url}`);
+                const blob = await response.blob();
+                // Use a clean filename (remove directory prefix)
+                const filename = url.split('/').pop();
+                zip.file(filename, blob);
+            }));
+
+            const content = await zip.generateAsync({type: "blob"});
+            saveAs(content, "COMP5046_All_Resources.zip");
+        } catch (error) {
+            console.error(error);
+            alert("Failed to download some resources. Please try again.");
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = originalText;
+        }
+    }
+</script>
 
 </body>
 </html>

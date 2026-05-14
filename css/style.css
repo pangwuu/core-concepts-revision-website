@@ -142,3 +142,47 @@ header h1 {
     margin-right: 0.75rem;
     width: 20px;
 }
+
+/* Download Button */
+.btn-download {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--accent);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.875rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-download:hover {
+    background-color: #d97706; /* Darker accent */
+}
+
+.btn-download:active {
+    transform: translateY(1px);
+}
+
+.btn-download:disabled {
+    background-color: var(--secondary);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@media (max-width: 640px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+}
