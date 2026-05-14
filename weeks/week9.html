@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 9: In-Context Learning & RAG - COMP5046</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header><div class="container"><a href="../index.html" class="nav-back">← Back to Dashboard</a><h1>Week 9: In-Context Learning & RAG</h1></div></header>
+<div class="container">
+    <div class="week-content">
+        <div class="main-info">
+            <section>
+                <h2>Summary</h2>
+                <p>Modern LLM usage focuses on <strong>In-Context Learning (ICL)</strong> and <strong>Retrieval Augmented Generation (RAG)</strong>. ICL involves crafting prompts (zero-shot, few-shot, chain-of-thought) to guide model behavior without weight updates. RAG connects LLMs to external data sources (Vector Databases) to provide up-to-date and factually grounded responses.</p>
+                <ul>
+                    <li><strong>Prompt Engineering:</strong> Techniques like Few-shot and Chain-of-Thought.</li>
+                    <li><strong>Vector Databases:</strong> Storing and searching embeddings for relevant context.</li>
+                    <li><strong>Retrieval:</strong> Finding the most relevant documents for a given query.</li>
+                </ul>
+            </section>
+            <section>
+                <h2>Visualisation: RAG Flow</h2>
+                <div class="viz-container">
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+                        <div style="border: 1px solid var(--border); padding: 5px;">User Query</div>
+                        <div style="font-size: 1.2rem;">↓</div>
+                        <div style="background: var(--secondary); color: white; padding: 10px;">Retriever</div>
+                        <div style="font-size: 1.2rem;">↓</div>
+                        <div style="background: var(--primary); color: white; padding: 10px;">LLM + Context</div>
+                        <div style="font-size: 1.2rem;">↓</div>
+                        <div style="border: 1px solid var(--primary); padding: 5px;">Answer</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <aside class="resources-section">
+            <h3>Resources</h3>
+            <a href="../lecture-9_comp5046-2026_handout.pdf" class="resource-link">📄 Handout</a>
+            <a href="../topic%20by%20topic%20quiz/lec09_in_context_learning_rag.pdf" class="resource-link">❓ Practice Quiz</a>
+        </aside>
+    </div>
+</div>
+</body>
+</html>

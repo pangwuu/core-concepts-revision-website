@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 10: RL & Alignment - COMP5046</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header><div class="container"><a href="../index.html" class="nav-back">← Back to Dashboard</a><h1>Week 10: RL & Alignment</h1></div></header>
+<div class="container">
+    <div class="week-content">
+        <div class="main-info">
+            <section>
+                <h2>Summary</h2>
+                <p>Alignment ensures LLMs follow instructions and behave safely. The gold standard is <strong>Reinforcement Learning from Human Feedback (RLHF)</strong>. This involves three stages: Supervised Fine-Tuning (SFT), training a <strong>Reward Model</strong> from human rankings, and optimizing the policy using <strong>PPO</strong> or newer methods like <strong>DPO</strong> (Direct Preference Optimization).</p>
+                <ul>
+                    <li><strong>Human Preferences:</strong> Ranking model outputs to define "good" behavior.</li>
+                    <li><strong>Reward Model:</strong> A proxy for human judgment used during RL.</li>
+                    <li><strong>Alignment Tax:</strong> The potential drop in raw capability to gain safety and instruction following.</li>
+                </ul>
+            </section>
+            <section>
+                <h2>Visualisation: RLHF Loop</h2>
+                <div class="viz-container">
+                    <div style="border: 2px dashed var(--accent); padding: 20px; border-radius: 50%; text-align: center;">
+                        Human Feedback<br>↓<br>Reward Model<br>↓<br>Policy Optimization
+                    </div>
+                </div>
+            </section>
+        </div>
+        <aside class="resources-section">
+            <h3>Resources</h3>
+            <a href="../lecture-10_comp5046-2026_handout.pdf" class="resource-link">📄 Handout</a>
+            <a href="../topic%20by%20topic%20quiz/lec10_rl_alignment.pdf" class="resource-link">❓ Practice Quiz</a>
+        </aside>
+    </div>
+</div>
+</body>
+</html>

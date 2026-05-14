@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 4: Inference & Search - COMP5046</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .beam-search {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .level {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        .node {
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        .node.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <a href="../index.html" class="nav-back">← Back to Dashboard</a>
+        <h1>Week 4: Inference & Search</h1>
+    </div>
+</header>
+
+<div class="container">
+    <div class="week-content">
+        <div class="main-info">
+            <section>
+                <h2>Summary</h2>
+                <p>Decoding sequences from a model involves searching for the most likely path through a vocabulary. This week covers <strong>Greedy Search</strong> (picking the best word at each step), <strong>Beam Search</strong> (keeping the top-K paths), and the <strong>Viterbi Algorithm</strong> for optimal sequence labeling. We also discuss evaluation metrics like <strong>BLEU</strong> score.</p>
+                <ul>
+                    <li><strong>Search Space:</strong> Exponentially large (Vocab size ^ sequence length).</li>
+                    <li><strong>Beam Width (K):</strong> Balancing computational cost and search quality.</li>
+                    <li><strong>Length Normalization:</strong> Preventing the model from favoring shorter sequences.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Visualisation: Beam Search (K=2)</h2>
+                <div class="viz-container">
+                    <div class="beam-search">
+                        <div class="level">
+                            <div class="node selected">START</div>
+                        </div>
+                        <div class="level">
+                            <div class="node selected">The (0.8)</div>
+                            <div class="node selected">A (0.15)</div>
+                            <div class="node">Cat (0.05)</div>
+                        </div>
+                        <div class="level">
+                            <div class="node selected">The cat (0.7)</div>
+                            <div class="node">The dog (0.1)</div>
+                            <div class="node selected">A boy (0.12)</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <aside class="resources-section">
+            <h3>Resources</h3>
+            <a href="../lecture-4_comp5046-2026_handout.pdf" class="resource-link">
+                <span class="resource-icon">📄</span> Handout
+            </a>
+            <a href="../topic%20by%20topic%20quiz/lec04_inference_search.pdf" class="resource-link">
+                <span class="resource-icon">❓</span> Practice Quiz
+            </a>
+        </aside>
+    </div>
+</div>
+
+</body>
+</html>

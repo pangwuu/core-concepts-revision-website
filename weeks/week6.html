@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 6: Transformer - COMP5046</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .attention-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 30px);
+            gap: 2px;
+        }
+        .cell {
+            width: 30px;
+            height: 30px;
+            background: #eee;
+        }
+        .cell.high { background: var(--primary); opacity: 0.8; }
+        .cell.medium { background: var(--primary); opacity: 0.4; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <a href="../index.html" class="nav-back">← Back to Dashboard</a>
+        <h1>Week 6: Transformer</h1>
+    </div>
+</header>
+
+<div class="container">
+    <div class="week-content">
+        <div class="main-info">
+            <section>
+                <h2>Summary</h2>
+                <p>The <strong>Transformer</strong> architecture ditched recurrence entirely in favor of <strong>Self-Attention</strong>. This allows for massive parallelism and captures long-range dependencies more effectively. We explore <strong>Multi-Head Attention</strong>, <strong>Positional Encodings</strong> (since the model has no inherent sense of order), and the <strong>Residual Connections</strong> that allow for very deep models.</p>
+                <ul>
+                    <li><strong>Scaled Dot-Product Attention:</strong> Computing relevance between Queries, Keys, and Values.</li>
+                    <li><strong>Parallelization:</strong> Unlike RNNs, Transformers process the whole sequence at once.</li>
+                    <li><strong>Encoder vs. Decoder:</strong> The Encoder uses bidirectional attention, while the Decoder uses masked attention.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Visualisation: Self-Attention Matrix</h2>
+                <div class="viz-container">
+                    <div class="attention-grid">
+                        <div class="cell high"></div><div class="cell medium"></div><div class="cell"></div><div class="cell"></div>
+                        <div class="cell medium"></div><div class="cell high"></div><div class="cell"></div><div class="cell"></div>
+                        <div class="cell"></div><div class="cell"></div><div class="cell high"></div><div class="cell medium"></div>
+                        <div class="cell"></div><div class="cell"></div><div class="cell medium"></div><div class="cell high"></div>
+                    </div>
+                </div>
+                <p><small>Darker cells represent higher attention weights between tokens in the sequence.</small></p>
+            </section>
+        </div>
+
+        <aside class="resources-section">
+            <h3>Resources</h3>
+            <a href="../lecture-6_comp5046-2026_handout.pdf" class="resource-link">
+                <span class="resource-icon">📄</span> Handout
+            </a>
+            <a href="../topic%20by%20topic%20quiz/lec06_transformer.pdf" class="resource-link">
+                <span class="resource-icon">❓</span> Practice Quiz
+            </a>
+        </aside>
+    </div>
+</div>
+
+</body>
+</html>

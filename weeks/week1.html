@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 1: Representing Text - COMP5046</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .embedding-viz {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .one-hot {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2px;
+        }
+        .bit {
+            width: 20px;
+            height: 20px;
+            background: #eee;
+            border: 1px solid #ccc;
+        }
+        .bit.active { background: var(--primary); }
+        .arrow { font-size: 2rem; color: var(--secondary); }
+        .vector {
+            background: #f1f5f9;
+            padding: 0.5rem;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <a href="../index.html" class="nav-back">← Back to Dashboard</a>
+        <h1>Week 1: Representing Text</h1>
+    </div>
+</header>
+
+<div class="container">
+    <div class="week-content">
+        <div class="main-info">
+            <section>
+                <h2>Summary</h2>
+                <p>This week covers the evolution of how we represent human language for computers. We start with discrete representations like <strong>One-hot encoding</strong> and <strong>Bag-of-Words (BoW)</strong>, which treat words as isolated symbols. We then move to distributed representations like <strong>Word Embeddings</strong> (Word2Vec, GloVe), where words are represented as dense vectors in a high-dimensional space, capturing semantic relationships (e.g., king - man + woman ≈ queen).</p>
+                <ul>
+                    <li><strong>Tokenization:</strong> Breaking text into words, subwords, or characters.</li>
+                    <li><strong>TF-IDF:</strong> Weighting terms by their frequency in a document vs. rarity across the corpus.</li>
+                    <li><strong>Static Embeddings:</strong> Mapping words to fixed vectors that capture context-free meaning.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Visualisation: One-Hot vs. Embeddings</h2>
+                <div class="viz-container">
+                    <div class="embedding-viz">
+                        <div>
+                            <p><small>One-Hot (Sparse)</small></p>
+                            <div class="one-hot">
+                                <div class="bit"></div><div class="bit"></div><div class="bit active"></div><div class="bit"></div><div class="bit"></div>
+                                <div class="bit"></div><div class="bit active"></div><div class="bit"></div><div class="bit"></div><div class="bit"></div>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div>
+                            <p><small>Embedding (Dense)</small></p>
+                            <div class="vector">[0.24, -0.15, 0.88, 0.42]</div>
+                            <div class="vector">[-0.12, 0.67, 0.33, -0.05]</div>
+                        </div>
+                    </div>
+                </div>
+                <p><small>Embeddings capture semantic similarity by placing related words closer together in the vector space.</small></p>
+            </section>
+        </div>
+
+        <aside class="resources-section">
+            <h3>Resources</h3>
+            <a href="../lecture-1_comp5046-2026_notes.pdf" class="resource-link">
+                <span class="resource-icon">📄</span> Lecture Notes
+            </a>
+            <a href="../topic%20by%20topic%20quiz/lec01_representing_text.pdf" class="resource-link">
+                <span class="resource-icon">❓</span> Practice Quiz
+            </a>
+        </aside>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 2: Foundation NLP Systems - COMP5046</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .pipeline {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .step {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            text-align: center;
+        }
+        .arrow { color: var(--secondary); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <a href="../index.html" class="nav-back">← Back to Dashboard</a>
+        <h1>Week 2: Foundation NLP Systems</h1>
+    </div>
+</header>
+
+<div class="container">
+    <div class="week-content">
+        <div class="main-info">
+            <section>
+                <h2>Summary</h2>
+                <p>Focuses on traditional NLP pipelines and statistical methods. Key topics include <strong>Language Modeling</strong> (predicting the next word), <strong>N-grams</strong>, and <strong>Sequence Tagging</strong> tasks. We study how models like <strong>Hidden Markov Models (HMMs)</strong> use probabilistic transitions to assign labels like Part-of-Speech (POS) tags or Named Entities (NER) to words in a sentence.</p>
+                <ul>
+                    <li><strong>N-grams:</strong> Predicting words based on a fixed window of preceding words.</li>
+                    <li><strong>Smoothing:</strong> Techniques like Laplace smoothing to handle zero-count events.</li>
+                    <li><strong>Sequence Tagging:</strong> Assigning a label to every token in a sequence.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Visualisation: NLP Pipeline</h2>
+                <div class="viz-container">
+                    <div class="pipeline">
+                        <div class="step">Raw Text</div>
+                        <div class="arrow">→</div>
+                        <div class="step">Tokenizer</div>
+                        <div class="arrow">→</div>
+                        <div class="step">POS Tagger</div>
+                        <div class="arrow">→</div>
+                        <div class="step">NER</div>
+                        <div class="arrow">→</div>
+                        <div class="step">Parsed Output</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <aside class="resources-section">
+            <h3>Resources</h3>
+            <a href="../lecture-2_comp5046-2026_notes.pdf" class="resource-link">
+                <span class="resource-icon">📄</span> Lecture Notes
+            </a>
+            <a href="../topic%20by%20topic%20quiz/lec02_foundation_nlp_systems.pdf" class="resource-link">
+                <span class="resource-icon">❓</span> Practice Quiz
+            </a>
+        </aside>
+    </div>
+</div>
+
+</body>
+</html>

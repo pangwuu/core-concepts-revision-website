@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 3: Nonlinear Models & RNNs - COMP5046</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .rnn-unrolled {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        .cell {
+            border: 2px solid var(--primary);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            position: relative;
+        }
+        .cell::before {
+            content: 'x';
+            position: absolute;
+            bottom: -30px;
+            color: var(--secondary);
+        }
+        .cell::after {
+            content: 'y';
+            position: absolute;
+            top: -30px;
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <a href="../index.html" class="nav-back">← Back to Dashboard</a>
+        <h1>Week 3: Nonlinear Models & RNNs</h1>
+    </div>
+</header>
+
+<div class="container">
+    <div class="week-content">
+        <div class="main-info">
+            <section>
+                <h2>Summary</h2>
+                <p>Introduces Neural Networks for NLP. We start with <strong>Multi-Layer Perceptrons (MLP)</strong> and the <strong>Backpropagation</strong> algorithm. We then dive into <strong>Recurrent Neural Networks (RNNs)</strong>, designed to handle sequential data by maintaining a hidden state. We also discuss the <strong>Vanishing Gradient</strong> problem and how architectures like <strong>LSTMs</strong> and <strong>GRUs</strong> solve it using gating mechanisms.</p>
+                <ul>
+                    <li><strong>Activation Functions:</strong> Sigmoid, Tanh, and ReLU.</li>
+                    <li><strong>Hidden State:</strong> The "memory" of an RNN that carries information from previous steps.</li>
+                    <li><strong>LSTMs:</strong> Using forget, input, and output gates to manage long-term dependencies.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Visualisation: Unrolled RNN</h2>
+                <div class="viz-container">
+                    <div class="rnn-unrolled">
+                        <div class="cell">h₁</div>
+                        <div class="arrow">→</div>
+                        <div class="cell">h₂</div>
+                        <div class="arrow">→</div>
+                        <div class="cell">h₃</div>
+                        <div class="arrow">→</div>
+                        <div class="cell">h₄</div>
+                    </div>
+                </div>
+                <p><small>The hidden state <i>h</i> is updated at each step, taking the previous state and current input <i>x</i>.</small></p>
+            </section>
+        </div>
+
+        <aside class="resources-section">
+            <h3>Resources</h3>
+            <a href="../lecture-3_comp5046-2026_slides.pdf" class="resource-link">
+                <span class="resource-icon">📄</span> Lecture Slides
+            </a>
+            <a href="../topic%20by%20topic%20quiz/lec03_nonlinear_models_rnns.pdf" class="resource-link">
+                <span class="resource-icon">❓</span> Practice Quiz
+            </a>
+        </aside>
+    </div>
+</div>
+
+</body>
+</html>

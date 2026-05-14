@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 5: Encoder-Decoder - COMP5046</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .seq2seq {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .block {
+            padding: 1.5rem;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+        }
+        .encoder { background: var(--primary); }
+        .decoder { background: var(--accent); }
+        .context {
+            background: var(--secondary);
+            padding: 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <a href="../index.html" class="nav-back">← Back to Dashboard</a>
+        <h1>Week 5: Encoder-Decoder</h1>
+    </div>
+</header>
+
+<div class="container">
+    <div class="week-content">
+        <div class="main-info">
+            <section>
+                <h2>Summary</h2>
+                <p>The <strong>Encoder-Decoder</strong> (or Seq2Seq) architecture allows for mapping an input sequence to an output sequence of different length (e.g., Translation, Summarization). The Encoder compresses the input into a <strong>Context Vector</strong>, which the Decoder then uses to generate the output. We also introduce <strong>Attention</strong>, which allows the decoder to "look back" at specific parts of the input sequence.</p>
+                <ul>
+                    <li><strong>Context Vector:</strong> A fixed-size bottleneck representing the whole input.</li>
+                    <li><strong>Attention Mechanism:</strong> Dynamic alignment between input and output tokens.</li>
+                    <li><strong>Teacher Forcing:</strong> Using ground-truth tokens during training to stabilize learning.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Visualisation: Seq2Seq Architecture</h2>
+                <div class="viz-container">
+                    <div class="seq2seq">
+                        <div class="block encoder">Encoder</div>
+                        <div class="arrow">→</div>
+                        <div class="context">Context Vector</div>
+                        <div class="arrow">→</div>
+                        <div class="block decoder">Decoder</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <aside class="resources-section">
+            <h3>Resources</h3>
+            <a href="../lecture-5_comp5046-2026_handout.pdf" class="resource-link">
+                <span class="resource-icon">📄</span> Handout
+            </a>
+            <a href="../topic%20by%20topic%20quiz/lec05_encoder_decoder.pdf" class="resource-link">
+                <span class="resource-icon">❓</span> Practice Quiz
+            </a>
+        </aside>
+    </div>
+</div>
+
+</body>
+</html>
