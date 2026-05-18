@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMP5046 Workshop Hub</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* Per-workshop accent tags */
+  .tag-w2 { background: rgba(52,211,153,0.12); color: var(--w2); border: 1px solid rgba(52,211,153,0.25); }
+  .tag-w3 { background: rgba(244,114,182,0.12); color: var(--w3); border: 1px solid rgba(244,114,182,0.25); }
+  .tag-w4 { background: rgba(251,146,60,0.12); color: var(--w4); border: 1px solid rgba(251,146,60,0.25); }
+  .tag-w5 { background: rgba(167,139,250,0.12); color: var(--w5); border: 1px solid rgba(167,139,250,0.25); }
+  .tag-w7 { background: rgba(56,189,248,0.12); color: var(--w7); border: 1px solid rgba(56,189,248,0.25); }
+  .tag-w9 { background: rgba(79,142,247,0.12); color: var(--accent9); border: 1px solid rgba(79,142,247,0.25); }
+  .tag-w10 { background: rgba(167,139,250,0.12); color: var(--accent10); border: 1px solid rgba(167,139,250,0.25); }
+
+  /* Tabs */
+  .nav-tabs { display: flex; gap: 0.25rem; }
+  .nav-tab {
+    padding: 0.4rem 0.85rem; border-radius: 6px; cursor: pointer;
+    font-size: 0.82rem; font-weight: 500; border: 1px solid transparent;
+    background: transparent; color: var(--text-muted);
+    transition: all 0.18s; white-space: nowrap;
+    font-family: inherit;
+  }
+  .nav-tab:hover { background: var(--surface2); color: var(--text); }
+  .nav-tab.active {
+    background: var(--surface2);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .nav-tab.w2.active  { color: var(--w2);       border-color: rgba(52,211,153,0.35);  }
+  .nav-tab.w3.active  { color: var(--w3);       border-color: rgba(244,114,182,0.35); }
+  .nav-tab.w4.active  { color: var(--w4);       border-color: rgba(251,146,60,0.35);  }
+  .nav-tab.w5.active  { color: var(--w5);       border-color: rgba(167,139,250,0.35); }
+  .nav-tab.w7.active  { color: var(--w7);       border-color: rgba(56,189,248,0.35);  }
+  .nav-tab.w9.active  { color: var(--accent9);  border-color: rgba(79,142,247,0.35);  }
+  .nav-tab.w10.active { color: var(--accent10); border-color: rgba(167,139,250,0.35); }
+
+  /* Visualisation containers */
+  .vis-container {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 1.75rem 1.5rem;
+    margin: 1rem 0;
+    border: 1px solid var(--border);
+  }
+  .vis-caption {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 1rem;
+  }
+  .rnn-vis {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .rnn-node {
+    min-width: 60px; height: 60px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 2px solid var(--w4);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 0.85rem;
+    color: var(--text);
+    position: relative;
+    padding: 0 0.5rem;
+  }
+  .rnn-loop {
+    position: absolute;
+    top: -20px;
+    width: 30px; height: 30px;
+    border: 2px solid var(--w4);
+    border-bottom: transparent;
+    border-radius: 50%;
+  }
+  .rnn-loop::after {
+    content: '►';
+    position: absolute;
+    bottom: -4px; right: -6px;
+    color: var(--w4);
+    font-size: 0.6rem;
+  }
+  .node-label {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+  .arrow { font-size: 1.4rem; color: var(--text-muted); }
+
+  /* Attention viz */
+  .attn-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .attn-row { display: flex; gap: 0.8rem; }
+  .attn-lines {
+    position: relative;
+    width: 280px;
+    height: 50px;
+  }
+  .attn-line {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--w7);
+    transform-origin: top center;
+  }
+
+  /* Vector-space viz for W10 */
+  .vec-flow {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .vec-pill {
+    background: var(--surface2);
+    border: 1px solid var(--accent10);
+    padding: 0.55rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+  .vec-space {
+    background: var(--surface2);
+    border: 2px solid var(--accent10);
+    padding: 1rem 1.25rem;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .vec-space .dots { display: flex; gap: 0.5rem; justify-content: center; margin-top: 0.4rem; }
+  .vec-space .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent10); }
+  .vec-space .dot.dim { background: var(--text-muted); opacity: 0.35; }
+  .vec-space .dot.mid { opacity: 0.65; }
+</style>
+</head>
+<body>
+
+<nav class="workshop-nav">
+  <a href="index.html" class="logo">Workshop Hub</a>
+  <div class="nav-tabs">
+    <button class="nav-tab w2 active" onclick="showPanel('w2', this)">W2 — Sklearn</button>
+    <button class="nav-tab w3" onclick="showPanel('w3', this)">W3 — PyTorch</button>
+    <button class="nav-tab w4" onclick="showPanel('w4', this)">W4 — RNN</button>
+    <button class="nav-tab w5" onclick="showPanel('w5', this)">W5 — Keras / GPT-2</button>
+    <button class="nav-tab w7" onclick="showPanel('w7', this)">W7 — Seq2Seq</button>
+    <button class="nav-tab w9" onclick="showPanel('w9', this)">W9 — HuggingFace</button>
+    <button class="nav-tab w10" onclick="showPanel('w10', this)">W10 — Pinecone</button>
+  </div>
+  <a href="index.html" class="back-link">← Back to Home</a>
+</nav>
+
+<main>
+
+<!-- =================================================================
+     WORKSHOP 2 — Sklearn text classification
+     ================================================================= -->
+<div id="w2" class="workshop-panel visible">
+  <div class="workshop-header">
+    <div class="workshop-tag tag-w2">Workshop 2</div>
+    <h1>Text Classification with Scikit-Learn</h1>
+    <p>Bag-of-words, TF-IDF, Multinomial Naive Bayes, linear SVMs, sklearn Pipelines, and GridSearchCV hyperparameter tuning on the 20 Newsgroups dataset.</p>
+  </div>
+
+  <section>
+    <h2><span class="icon">🗂️</span> The 20 Newsgroups Dataset</h2>
+    <div class="card">
+      <h3>Loading & Structure</h3>
+      <ul>
+        <li>~20,000 documents across 20 categories; workshop uses <strong>4 categories</strong></li>
+        <li>Returns a <em>bunch</em>: <code>.data</code> (list of texts), <code>.target</code> (int label array), <code>.target_names</code> (category names)</li>
+        <li>Labels are <strong>integers</strong> — indices into <code>target_names</code></li>
+        <li>Use <code>subset='train'</code> / <code>'test'</code> for the canonical split; always pass <code>random_state</code> for reproducibility</li>
+      </ul>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>Loading</span><span>Python</span></div>
+<pre><span class="kw">from</span> sklearn.datasets <span class="kw">import</span> <span class="fn">fetch_20newsgroups</span>
+
+categories = [<span class="str">'comp.graphics'</span>, <span class="str">'sci.med'</span>,
+              <span class="str">'rec.sport.baseball'</span>, <span class="str">'comp.sys.mac.hardware'</span>]
+
+twenty_train = <span class="fn">fetch_20newsgroups</span>(subset=<span class="str">'train'</span>, categories=categories,
+                                shuffle=<span class="kw">True</span>, random_state=<span class="num">42</span>)
+twenty_test  = <span class="fn">fetch_20newsgroups</span>(subset=<span class="str">'test'</span>,  categories=categories,
+                                shuffle=<span class="kw">True</span>, random_state=<span class="num">42</span>)
+
+<span class="kw">print</span>(<span class="fn">len</span>(twenty_train.data))     <span class="cm"># ~2257 documents</span>
+<span class="kw">print</span>(twenty_train.target_names) <span class="cm"># list[str]</span>
+<span class="kw">print</span>(twenty_train.target[:<span class="num">10</span>])  <span class="cm"># array of int labels</span></pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🔢</span> Feature Extraction</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>CountVectorizer — Bag of Words</h3>
+        <ul>
+          <li>Builds a vocabulary and converts each document into a token-count vector</li>
+          <li><code>fit_transform</code> on train: builds vocab AND transforms</li>
+          <li><code>transform</code> on test: uses existing vocab — never refit</li>
+          <li>Output is a <strong>sparse matrix</strong> of shape <code>(n_docs, vocab_size)</code></li>
+          <li><code>ngram_range=(1,2)</code> includes unigrams + bigrams</li>
+          <li><code>stop_words='english'</code>, <code>min_df</code>, <code>max_df</code> for filtering</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>TfidfTransformer — TF-IDF</h3>
+        <ul>
+          <li><strong>TF</strong> = term frequency in a document</li>
+          <li><strong>IDF</strong> = log(N / df) — penalises words common across many docs</li>
+          <li><code>use_idf=False</code> gives TF only; <code>True</code> applies full TF-IDF</li>
+          <li>Reduces weight of generic words ("the", "of"), amplifies discriminative ones</li>
+          <li><code>TfidfVectorizer</code> combines both steps in one</li>
+        </ul>
+      </div>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>Feature Extraction</span><span>Python</span></div>
+<pre><span class="kw">from</span> sklearn.feature_extraction.text <span class="kw">import</span> <span class="cls">CountVectorizer</span>, <span class="cls">TfidfTransformer</span>
+
+count_vect = <span class="cls">CountVectorizer</span>()
+X_train_counts = count_vect.<span class="fn">fit_transform</span>(twenty_train.data)
+<span class="kw">print</span>(X_train_counts.shape)  <span class="cm"># (n_docs, vocab_size) — sparse</span>
+
+tfidf = <span class="cls">TfidfTransformer</span>()
+X_train_tfidf = tfidf.<span class="fn">fit_transform</span>(X_train_counts)
+
+<span class="cm"># On TEST data — transform only, never fit_transform!</span>
+X_test_counts = count_vect.<span class="fn">transform</span>(twenty_test.data)
+X_test_tfidf  = tfidf.<span class="fn">transform</span>(X_test_counts)</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🤖</span> Classifiers</h2>
+    <table class="compare-table">
+      <tr><th>Classifier</th><th>Class</th><th>Test acc.</th><th>Key hyperparameters</th></tr>
+      <tr>
+        <td><strong>Multinomial Naive Bayes</strong></td>
+        <td><code>MultinomialNB</code></td>
+        <td>~93.3%</td>
+        <td><code>alpha</code> (Laplace smoothing, default 1.0)</td>
+      </tr>
+      <tr>
+        <td><strong>Linear SVM (SGD)</strong></td>
+        <td><code>SGDClassifier(loss='hinge')</code></td>
+        <td>~94.3%</td>
+        <td><code>loss</code>, <code>penalty</code> (l2/l1), <code>alpha</code> (reg strength), <code>max_iter</code></td>
+      </tr>
+    </table>
+    <div class="alert alert-info">
+      <strong>Why SVM &gt; NB on text?</strong> NB assumes feature independence which is violated by overlapping word semantics. Linear SVMs find a max-margin boundary in high-dim sparse space — well-suited to text.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">⚙️</span> Sklearn Pipelines</h2>
+    <div class="card">
+      <p>A <strong>Pipeline</strong> chains transformers and a final estimator. Calling <code>.fit()</code> runs each step's <code>fit_transform</code> sequentially; calling <code>.predict()</code> runs each <code>transform</code> then the estimator's <code>predict</code>. Step names (<code>'vect'</code>, <code>'tfidf'</code>, <code>'clf'</code>) are used to address hyperparameters in grid search with the <code>stepname__param</code> double-underscore syntax.</p>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>Pipeline + Evaluation</span><span>Python</span></div>
+<pre><span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> <span class="cls">Pipeline</span>
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> <span class="cls">SGDClassifier</span>
+<span class="kw">from</span> sklearn <span class="kw">import</span> metrics
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+text_clf = <span class="cls">Pipeline</span>([
+    (<span class="str">'vect'</span>,  <span class="cls">CountVectorizer</span>()),
+    (<span class="str">'tfidf'</span>, <span class="cls">TfidfTransformer</span>()),
+    (<span class="str">'clf'</span>,   <span class="cls">SGDClassifier</span>(loss=<span class="str">'hinge'</span>, penalty=<span class="str">'l2'</span>,
+                              alpha=<span class="num">1e-3</span>, random_state=<span class="num">42</span>,
+                              max_iter=<span class="num">5</span>, tol=<span class="kw">None</span>)),
+])
+text_clf.<span class="fn">fit</span>(twenty_train.data, twenty_train.target)
+predicted = text_clf.<span class="fn">predict</span>(twenty_test.data)
+np.<span class="fn">mean</span>(predicted == twenty_test.target)        <span class="cm"># accuracy</span>
+
+<span class="kw">print</span>(metrics.<span class="fn">classification_report</span>(twenty_test.target, predicted,
+      target_names=twenty_test.target_names))
+metrics.<span class="fn">confusion_matrix</span>(twenty_test.target, predicted)</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🔍</span> GridSearchCV</h2>
+    <div class="card">
+      <p>Exhaustively tries every combination of hyperparameters using <strong>k-fold cross-validation</strong>. The number of fits = <code>(combinations) × cv</code>. Use <code>n_jobs=-1</code> to parallelise across all cores.</p>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>GridSearchCV</span><span>Python</span></div>
+<pre><span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> <span class="cls">GridSearchCV</span>
+
+parameters = {
+    <span class="str">'vect__ngram_range'</span>: [(<span class="num">1</span>,<span class="num">1</span>), (<span class="num">1</span>,<span class="num">2</span>)],   <span class="cm"># unigrams vs +bigrams</span>
+    <span class="str">'tfidf__use_idf'</span>:   (<span class="kw">True</span>, <span class="kw">False</span>),
+    <span class="str">'clf__alpha'</span>:       (<span class="num">1e-2</span>, <span class="num">1e-3</span>),
+}  <span class="cm"># 2 × 2 × 2 = 8 combinations × 5 folds = 40 fits</span>
+
+gs_clf = <span class="cls">GridSearchCV</span>(text_clf, parameters, cv=<span class="num">5</span>, n_jobs=-<span class="num">1</span>)
+gs_clf.<span class="fn">fit</span>(twenty_train.data[:<span class="num">400</span>], twenty_train.target[:<span class="num">400</span>])
+
+<span class="kw">print</span>(gs_clf.best_score_)     <span class="cm"># best mean CV accuracy</span>
+<span class="kw">print</span>(gs_clf.best_params_)    <span class="cm"># {'vect__ngram_range': (1,2), ...}</span></pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🧪</span> Practice Questions</h2>
+    <button class="reveal-all-btn" onclick="revealAll('w2')">Reveal All Answers</button>
+    <div class="quiz-grid">
+      <div class="quiz-item">
+        <div class="quiz-q">1. What is the difference between <code>fit_transform</code> and <code>transform</code>, and why does it matter for test data?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a"><code>fit_transform</code> learns parameters (vocabulary, IDF scores) <em>and</em> applies them. <code>transform</code> only applies pre-learned parameters. On test data you must use <code>transform</code> — fitting on test lets the model "see" test statistics, causing data leakage and inflated accuracy.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">2. What does TF-IDF do differently from raw word counts, and why is it often better?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">TF-IDF downweights words that appear in many documents (like "the"), which carry little discriminative information. Words frequent in a specific doc but rare across the corpus get higher weights — better features for separating classes.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">3. Why does GridSearchCV use cross-validation rather than just a single train/val split?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">A single split gives a noisy estimate of generalisation, especially with small datasets. k-fold CV averages over k splits, reducing variance and giving a more reliable score for choosing hyperparameters. It also lets every example act as validation once.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">4. In a sklearn Pipeline, why do parameter names use double-underscore syntax like <code>clf__alpha</code>?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">The double-underscore is how sklearn addresses nested estimator parameters. <code>clf__alpha</code> means "the <code>alpha</code> parameter of the step named <code>clf</code>". This lets GridSearchCV tune any param in any step without ambiguity.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">5. What's the smoothing parameter <code>alpha</code> in MultinomialNB protecting against?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">Zero counts. If a word never appeared in training docs of class C, its conditional probability would be 0, forcing the entire posterior for C to 0 regardless of other evidence. Laplace (additive) smoothing adds <code>alpha</code> to every count so nothing is impossible.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">6. Why is the feature matrix sparse, and why does that matter computationally?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">Most documents contain only a tiny fraction of the full vocabulary, so most entries are zero. Sparse representations (CSR/CSC) only store the non-zeros, saving orders of magnitude in memory and letting linear models exploit sparse dot products for fast training.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =================================================================
+     WORKSHOP 3 — PyTorch
+     ================================================================= -->
+<div id="w3" class="workshop-panel">
+  <div class="workshop-header">
+    <div class="workshop-tag tag-w3">Workshop 3</div>
+    <h1>Introduction to PyTorch</h1>
+    <p>Tensors, Datasets, DataLoaders, building neural networks with <code>nn.Module</code>, autograd, optimisers, GPU usage, and the full training/evaluation loop.</p>
+  </div>
+
+  <section>
+    <h2><span class="icon">🧊</span> Tensors</h2>
+    <div class="card">
+      <h3>Key Facts</h3>
+      <ul>
+        <li>Like NumPy arrays but can run on GPU and support <strong>automatic differentiation</strong></li>
+        <li>Indexing/slicing returns a <strong>view</strong> — modifying it modifies the original</li>
+        <li><code>torch.from_numpy()</code> shares memory with the NumPy array (both change together)</li>
+        <li><code>.item()</code> extracts a Python scalar from a 1-element tensor</li>
+        <li><code>.numpy()</code> goes back to NumPy (CPU only); use <code>.cpu().numpy()</code> if on GPU</li>
+        <li>Move with <code>.to(device)</code> or <code>.cuda()</code> / <code>.cpu()</code></li>
+      </ul>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>Tensor Cheatsheet</span><span>Python</span></div>
+<pre><span class="kw">import</span> torch
+
+<span class="cm"># Construction</span>
+torch.<span class="fn">tensor</span>([[<span class="num">1</span>, <span class="num">2</span>], [<span class="num">3</span>, <span class="num">4</span>]])           <span class="cm"># from a list</span>
+torch.<span class="fn">zeros</span>(<span class="num">3</span>, <span class="num">4</span>); torch.<span class="fn">ones</span>(<span class="num">3</span>, <span class="num">4</span>); torch.<span class="fn">randn</span>(<span class="num">3</span>, <span class="num">4</span>)
+torch.<span class="fn">arange</span>(<span class="num">10</span>); torch.<span class="fn">linspace</span>(<span class="num">0</span>, <span class="num">1</span>, <span class="num">5</span>)
+torch.<span class="fn">from_numpy</span>(np_array)                  <span class="cm"># shares memory!</span>
+
+<span class="cm"># Shape ops</span>
+x.shape; x.<span class="fn">size</span>(<span class="num">0</span>); x.<span class="fn">numel</span>()              <span class="cm"># dims & element count</span>
+x.<span class="fn">view</span>(-<span class="num">1</span>, <span class="num">4</span>); x.<span class="fn">reshape</span>(<span class="num">2</span>, -<span class="num">1</span>)
+x.<span class="fn">squeeze</span>(); x.<span class="fn">unsqueeze</span>(<span class="num">0</span>)              <span class="cm"># add/remove dim of size 1</span>
+x.<span class="fn">permute</span>(<span class="num">1</span>, <span class="num">0</span>); x.T                       <span class="cm"># transpose</span>
+
+<span class="cm"># Math</span>
+a @ b.T                                       <span class="cm"># matrix multiply</span>
+a * b                                         <span class="cm"># element-wise</span>
+x.<span class="fn">sum</span>(dim=<span class="num">1</span>); x.<span class="fn">mean</span>(dim=<span class="num">0</span>); x.<span class="fn">argmax</span>(dim=<span class="num">1</span>)
+x.<span class="fn">sum</span>().<span class="fn">item</span>()                                <span class="cm"># tensor → Python float</span>
+
+<span class="cm"># Devices</span>
+device = torch.<span class="fn">device</span>(<span class="str">'cuda'</span> <span class="kw">if</span> torch.cuda.<span class="fn">is_available</span>()
+                      <span class="kw">else</span> <span class="str">'cpu'</span>)
+x = x.<span class="fn">to</span>(device)</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">📦</span> Dataset &amp; DataLoader</h2>
+    <div class="card">
+      <h3>Custom Dataset — three required methods</h3>
+      <ul>
+        <li><code>__init__</code> — load / store data</li>
+        <li><code>__len__</code> — return number of samples</li>
+        <li><code>__getitem__(idx)</code> — return one <code>(input, label)</code> pair</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>DataLoader — batching, shuffling, parallel loading</h3>
+      <dl class="kv">
+        <dt>batch_size</dt><dd>Number of samples per batch (e.g. 32, 64)</dd>
+        <dt>shuffle</dt><dd><code>True</code> on training set, <code>False</code> on val/test</dd>
+        <dt>num_workers</dt><dd>Subprocesses for parallel loading (0 = main thread)</dd>
+        <dt>collate_fn</dt><dd>Custom function to combine samples into a batch (needed for variable-length text)</dd>
+        <dt>drop_last</dt><dd>Drop the final partial batch (useful when batch norm needs full size)</dd>
+      </dl>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>Custom Dataset + DataLoader</span><span>Python</span></div>
+<pre><span class="kw">from</span> torch.utils.data <span class="kw">import</span> <span class="cls">Dataset</span>, <span class="cls">DataLoader</span>
+
+<span class="kw">class</span> <span class="cls">TextDataset</span>(<span class="cls">Dataset</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, texts, labels):
+        self.texts, self.labels = texts, labels
+    <span class="kw">def</span> <span class="fn">__len__</span>(self):
+        <span class="kw">return</span> <span class="fn">len</span>(self.labels)
+    <span class="kw">def</span> <span class="fn">__getitem__</span>(self, idx):
+        <span class="kw">return</span> self.texts[idx], self.labels[idx]
+
+train_ds = <span class="cls">TextDataset</span>(train_texts, train_labels)
+train_dl = <span class="cls">DataLoader</span>(train_ds, batch_size=<span class="num">32</span>, shuffle=<span class="kw">True</span>,
+                       num_workers=<span class="num">2</span>, collate_fn=collate_batch)</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🏗️</span> Building a Neural Network</h2>
+    <div class="card">
+      <p>Subclass <code>nn.Module</code>. Define layers in <code>__init__</code>, define the forward computation in <code>forward()</code>. PyTorch automatically registers parameters of <code>nn.*</code> submodules so <code>model.parameters()</code> works.</p>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>nn.Module Subclassing</span><span>Python</span></div>
+<pre><span class="kw">import</span> torch.nn <span class="kw">as</span> nn
+<span class="kw">import</span> torch.nn.functional <span class="kw">as</span> F
+
+<span class="kw">class</span> <span class="cls">TextModel</span>(<span class="cls">nn.Module</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, vocab_size, embed_dim, hidden, num_class):
+        <span class="fn">super</span>().<span class="fn">__init__</span>()
+        self.embedding = nn.<span class="cls">EmbeddingBag</span>(vocab_size, embed_dim, sparse=<span class="kw">False</span>)
+        self.fc1 = nn.<span class="cls">Linear</span>(embed_dim, hidden)
+        self.fc2 = nn.<span class="cls">Linear</span>(hidden, num_class)
+
+    <span class="kw">def</span> <span class="fn">forward</span>(self, text, offsets):
+        embedded = self.<span class="fn">embedding</span>(text, offsets)        <span class="cm"># (B, embed_dim)</span>
+        h = F.<span class="fn">relu</span>(self.<span class="fn">fc1</span>(embedded))
+        <span class="kw">return</span> self.<span class="fn">fc2</span>(h)                              <span class="cm"># raw logits</span>
+
+model = <span class="cls">TextModel</span>(vocab_size=<span class="num">10000</span>, embed_dim=<span class="num">64</span>,
+                  hidden=<span class="num">32</span>, num_class=<span class="num">4</span>).<span class="fn">to</span>(device)</pre>
+    </div>
+    <div class="alert alert-info">
+      <strong>Return raw logits, not softmaxed probabilities.</strong> <code>nn.CrossEntropyLoss</code> applies <code>log_softmax</code> internally — applying it yourself causes numerical instability.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">⚡</span> Autograd</h2>
+    <div class="card">
+      <p>PyTorch tracks every op on tensors with <code>requires_grad=True</code> in a dynamic computation graph. <code>loss.backward()</code> walks the graph backwards, accumulating gradients into <code>param.grad</code>. Parameters of <code>nn.Module</code> have <code>requires_grad=True</code> by default.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Why <code>optimizer.zero_grad()</code>?</h3>
+        <p>Gradients are <em>accumulated</em> into <code>.grad</code> across <code>backward()</code> calls. Without zeroing, every step would mix in stale gradients from prior batches.</p>
+      </div>
+      <div class="card">
+        <h3>When to use <code>torch.no_grad()</code>?</h3>
+        <p>During evaluation/inference. Disables graph tracking → less memory, faster. Wrap the eval loop in <code>with torch.no_grad():</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🔁</span> Training Loop</h2>
+    <div class="code-block">
+      <div class="code-header"><span>Full Train + Eval</span><span>Python</span></div>
+<pre>criterion = nn.<span class="cls">CrossEntropyLoss</span>()
+optimizer = torch.optim.<span class="cls">SGD</span>(model.<span class="fn">parameters</span>(), lr=<span class="num">5.0</span>)
+scheduler = torch.optim.lr_scheduler.<span class="cls">StepLR</span>(optimizer, step_size=<span class="num">1</span>, gamma=<span class="num">0.1</span>)
+
+<span class="kw">def</span> <span class="fn">train_epoch</span>(dl):
+    model.<span class="fn">train</span>()                                        <span class="cm"># enables dropout, batchnorm updates</span>
+    total_loss, correct, total = <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>
+    <span class="kw">for</span> text, offsets, label <span class="kw">in</span> dl:
+        text, offsets, label = text.<span class="fn">to</span>(device), offsets.<span class="fn">to</span>(device), label.<span class="fn">to</span>(device)
+        optimizer.<span class="fn">zero_grad</span>()                              <span class="cm"># 1. clear gradients</span>
+        logits = <span class="fn">model</span>(text, offsets)
+        loss   = <span class="fn">criterion</span>(logits, label)
+        loss.<span class="fn">backward</span>()                                    <span class="cm"># 2. compute gradients</span>
+        torch.nn.utils.<span class="fn">clip_grad_norm_</span>(model.<span class="fn">parameters</span>(), <span class="num">0.1</span>)
+        optimizer.<span class="fn">step</span>()                                   <span class="cm"># 3. update weights</span>
+        total_loss += loss.<span class="fn">item</span>() * label.<span class="fn">size</span>(<span class="num">0</span>)
+        correct    += (logits.<span class="fn">argmax</span>(<span class="num">1</span>) == label).<span class="fn">sum</span>().<span class="fn">item</span>()
+        total      += label.<span class="fn">size</span>(<span class="num">0</span>)
+    <span class="kw">return</span> total_loss / total, correct / total
+
+<span class="kw">def</span> <span class="fn">evaluate</span>(dl):
+    model.<span class="fn">eval</span>()                                         <span class="cm"># disables dropout</span>
+    correct, total = <span class="num">0</span>, <span class="num">0</span>
+    <span class="kw">with</span> torch.<span class="fn">no_grad</span>():
+        <span class="kw">for</span> text, offsets, label <span class="kw">in</span> dl:
+            logits = <span class="fn">model</span>(text.<span class="fn">to</span>(device), offsets.<span class="fn">to</span>(device))
+            correct += (logits.<span class="fn">argmax</span>(<span class="num">1</span>) == label.<span class="fn">to</span>(device)).<span class="fn">sum</span>().<span class="fn">item</span>()
+            total   += label.<span class="fn">size</span>(<span class="num">0</span>)
+    <span class="kw">return</span> correct / total
+
+<span class="kw">for</span> epoch <span class="kw">in</span> <span class="fn">range</span>(<span class="num">10</span>):
+    train_loss, train_acc = <span class="fn">train_epoch</span>(train_dl)
+    val_acc               = <span class="fn">evaluate</span>(val_dl)
+    scheduler.<span class="fn">step</span>()</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">📐</span> Losses &amp; Optimisers</h2>
+    <table class="compare-table">
+      <tr><th>Loss</th><th>Use case</th><th>Input shape</th><th>Target shape</th></tr>
+      <tr><td><code>CrossEntropyLoss</code></td><td>Multi-class classification (raw logits)</td><td><code>(B, C)</code></td><td><code>(B,)</code> int class index</td></tr>
+      <tr><td><code>NLLLoss</code></td><td>After <code>log_softmax</code> already applied</td><td><code>(B, C)</code> log-probs</td><td><code>(B,)</code> int</td></tr>
+      <tr><td><code>BCEWithLogitsLoss</code></td><td>Binary / multi-label</td><td><code>(B,)</code> or <code>(B, C)</code></td><td>same shape, float 0/1</td></tr>
+      <tr><td><code>MSELoss</code></td><td>Regression</td><td>any</td><td>same shape</td></tr>
+    </table>
+    <table class="compare-table">
+      <tr><th>Optimiser</th><th>When to reach for it</th></tr>
+      <tr><td><code>SGD</code></td><td>Classic; often paired with momentum + scheduler. Works well for vision.</td></tr>
+      <tr><td><code>Adam</code> / <code>AdamW</code></td><td>Adaptive LR per-parameter. Default for transformers/NLP. AdamW decouples weight decay.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="icon">🧪</span> Practice Questions</h2>
+    <button class="reveal-all-btn" onclick="revealAll('w3')">Reveal All Answers</button>
+    <div class="quiz-grid">
+      <div class="quiz-item">
+        <div class="quiz-q">1. What are the three calls inside every training-loop step, and what does each do?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a"><code>optimizer.zero_grad()</code> clears stale gradients from the previous step. <code>loss.backward()</code> computes gradients via autograd. <code>optimizer.step()</code> applies the update rule to the parameters.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">2. What happens if you forget <code>optimizer.zero_grad()</code>?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">Gradients accumulate across batches. Each step's update is based on a sum of the current batch's gradient plus everything before — equivalent to an effectively huge, ever-growing learning rate. Training diverges.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">3. Why use <code>model.eval()</code> and <code>torch.no_grad()</code> during validation?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a"><code>model.eval()</code> switches dropout off and uses running stats for BatchNorm — required for deterministic evaluation. <code>torch.no_grad()</code> disables autograd's graph tracking, saving memory and speeding up forward passes since gradients aren't needed.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">4. Why pass raw logits — not probabilities — to <code>CrossEntropyLoss</code>?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a"><code>CrossEntropyLoss</code> applies <code>log_softmax</code> internally using the log-sum-exp trick for numerical stability. If you softmax first and then take a log, you can get <code>log(0) = -inf</code> when probabilities are tiny.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">5. Why does a custom <code>Dataset</code> need exactly <code>__len__</code> and <code>__getitem__</code>?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">The DataLoader needs to know how many samples exist (<code>__len__</code>) so it can build shuffled indices, and how to fetch one sample by index (<code>__getitem__</code>) so it can assemble batches. That's the entire contract — everything else is your choice.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">6. What does <code>collate_fn</code> do, and when do you need a custom one?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">It takes a list of samples from <code>__getitem__</code> and stitches them into a single batch tensor. The default works when all samples have the same shape. For variable-length text you need a custom one to pad/concatenate sequences and build offset/mask tensors.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =================================================================
+     WORKSHOP 4 — Character-level RNN
+     ================================================================= -->
+<div id="w4" class="workshop-panel">
+  <div class="workshop-header">
+    <div class="workshop-tag tag-w4">Workshop 4</div>
+    <h1>Character-Level RNN for Name Classification</h1>
+    <p>One-hot encoding of characters, RNN architecture, the hidden-state recurrence, NLLLoss + LogSoftmax, manual training loop over sequences, and proper train/test splitting.</p>
+  </div>
+
+  <section>
+    <h2><span class="icon">📚</span> The Task &amp; Data</h2>
+    <div class="card">
+      <p>Classify a surname into one of 18 languages of origin (e.g. "Hinton" → English, "Schmidhuber" → German). Data is plain text files, one name per line, in <code>data/names/&lt;Language&gt;.txt</code>.</p>
+      <ul>
+        <li>Convert Unicode to plain ASCII (e.g. "Ślusàrski" → "Slusarski") before encoding</li>
+        <li>Vocabulary = the 57 ASCII letters used (<code>a–z A–Z .,;'</code>)</li>
+        <li>Each character is represented as a <strong>one-hot vector</strong> of size <code>n_letters = 57</code></li>
+        <li>A name of length L becomes a tensor of shape <code>(L, 1, n_letters)</code> — <em>(seq_len, batch, input_size)</em></li>
+      </ul>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>Encoding helpers</span><span>Python</span></div>
+<pre><span class="kw">import</span> torch, string, unicodedata
+
+all_letters = string.ascii_letters + <span class="str">" .,;'"</span>
+n_letters   = <span class="fn">len</span>(all_letters)            <span class="cm"># 57</span>
+
+<span class="kw">def</span> <span class="fn">unicode_to_ascii</span>(s):
+    <span class="kw">return</span> <span class="str">''</span>.<span class="fn">join</span>(c <span class="kw">for</span> c <span class="kw">in</span> unicodedata.<span class="fn">normalize</span>(<span class="str">'NFD'</span>, s)
+                   <span class="kw">if</span> unicodedata.<span class="fn">category</span>(c) != <span class="str">'Mn'</span>
+                   <span class="kw">and</span> c <span class="kw">in</span> all_letters)
+
+<span class="kw">def</span> <span class="fn">letter_to_index</span>(letter):
+    <span class="kw">return</span> all_letters.<span class="fn">find</span>(letter)
+
+<span class="kw">def</span> <span class="fn">line_to_tensor</span>(line):
+    tensor = torch.<span class="fn">zeros</span>(<span class="fn">len</span>(line), <span class="num">1</span>, n_letters)
+    <span class="kw">for</span> i, letter <span class="kw">in</span> <span class="fn">enumerate</span>(line):
+        tensor[i][<span class="num">0</span>][<span class="fn">letter_to_index</span>(letter)] = <span class="num">1</span>
+    <span class="kw">return</span> tensor                          <span class="cm"># (L, 1, 57)</span></pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🔁</span> RNN Architecture</h2>
+    <div class="vis-container">
+      <div class="rnn-vis">
+        <div>
+          <div class="node-label">Input (xₜ)</div>
+          <div class="rnn-node">xₜ</div>
+        </div>
+        <div class="arrow">→</div>
+        <div>
+          <div class="node-label">Hidden (hₜ)</div>
+          <div class="rnn-node">
+            hₜ
+            <div class="rnn-loop"></div>
+          </div>
+        </div>
+        <div class="arrow">→</div>
+        <div>
+          <div class="node-label">Output (yₜ)</div>
+          <div class="rnn-node">yₜ</div>
+        </div>
+      </div>
+      <p class="vis-caption">
+        The <strong>hidden state hₜ</strong> is the network's "memory" — updated at every timestep from the current input <em>and</em> the previous hidden state.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>The recurrence</h3>
+      <p>At each timestep, both the input and the previous hidden state feed two linear layers; their outputs are summed and squashed by <code>tanh</code>. A separate linear + <code>LogSoftmax</code> produces class log-probabilities. For classification you only consume the <em>last</em> step's output.</p>
+      <ul>
+        <li><strong>Input:</strong> one-hot character + previous hidden</li>
+        <li><strong>Update:</strong> <code>hₜ = tanh(W_ih · xₜ + W_hh · hₜ₋₁)</code></li>
+        <li><strong>Output:</strong> <code>yₜ = LogSoftmax(W_ho · hₜ)</code></li>
+        <li><strong>Hidden init:</strong> zeros at start of each sequence</li>
+      </ul>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><span>RNN module</span><span>Python</span></div>
+<pre><span class="kw">import</span> torch.nn <span class="kw">as</span> nn
+
+<span class="kw">class</span> <span class="cls">RNN</span>(<span class="cls">nn.Module</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, input_size, hidden_size, output_size):
+        <span class="fn">super</span>().<span class="fn">__init__</span>()
+        self.hidden_size = hidden_size
+        self.i2h = nn.<span class="cls">Linear</span>(input_size,  hidden_size)
+        self.h2h = nn.<span class="cls">Linear</span>(hidden_size, hidden_size)
+        self.h2o = nn.<span class="cls">Linear</span>(hidden_size, output_size)
+        self.softmax = nn.<span class="cls">LogSoftmax</span>(dim=<span class="num">1</span>)
+
+    <span class="kw">def</span> <span class="fn">forward</span>(self, input_tensor, hidden):
+        new_h  = torch.<span class="fn">tanh</span>(self.<span class="fn">i2h</span>(input_tensor) + self.<span class="fn">h2h</span>(hidden))
+        output = self.<span class="fn">softmax</span>(self.<span class="fn">h2o</span>(new_h))
+        <span class="kw">return</span> output, new_h
+
+    <span class="kw">def</span> <span class="fn">init_hidden</span>(self):
+        <span class="kw">return</span> torch.<span class="fn">zeros</span>(<span class="num">1</span>, self.hidden_size)</pre>
+    </div>
+    <div class="alert alert-warn">
+      <strong>LogSoftmax + NLLLoss</strong> are mathematically equivalent to <strong>CrossEntropyLoss</strong> on raw logits. Use one combination — not both.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🏋️</span> Training Step</h2>
+    <div class="card">
+      <p>One training example = one name. You feed characters one at a time through the same RNN cell, carrying the hidden state forward, then compute the loss only on the <strong>final</strong> output (because the label is one per name, not per character).</p>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>Training one example</span><span>Python</span></div>
+<pre>criterion = nn.<span class="cls">NLLLoss</span>()
+learning_rate = <span class="num">0.005</span>
+
+<span class="kw">def</span> <span class="fn">train_step</span>(category_tensor, line_tensor):
+    hidden = rnn.<span class="fn">init_hidden</span>()
+    rnn.<span class="fn">zero_grad</span>()
+
+    <span class="cm"># Walk through the characters, accumulating hidden state</span>
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(line_tensor.<span class="fn">size</span>()[<span class="num">0</span>]):
+        output, hidden = <span class="fn">rnn</span>(line_tensor[i], hidden)
+
+    <span class="cm"># Loss on the FINAL output only</span>
+    loss = <span class="fn">criterion</span>(output, category_tensor)
+    loss.<span class="fn">backward</span>()
+
+    <span class="cm"># Manual SGD: update each parameter with its gradient</span>
+    <span class="kw">for</span> p <span class="kw">in</span> rnn.<span class="fn">parameters</span>():
+        p.data.<span class="fn">add_</span>(p.grad.data, alpha=-learning_rate)
+
+    <span class="kw">return</span> output, loss.<span class="fn">item</span>()</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🎯</span> Prediction</h2>
+    <div class="code-block">
+      <div class="code-header"><span>Inference + Top-K</span><span>Python</span></div>
+<pre><span class="kw">def</span> <span class="fn">evaluate</span>(line_tensor):
+    hidden = rnn.<span class="fn">init_hidden</span>()
+    <span class="kw">with</span> torch.<span class="fn">no_grad</span>():
+        <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(line_tensor.<span class="fn">size</span>()[<span class="num">0</span>]):
+            output, hidden = <span class="fn">rnn</span>(line_tensor[i], hidden)
+    <span class="kw">return</span> output
+
+<span class="kw">def</span> <span class="fn">predict</span>(name, n_predictions=<span class="num">3</span>):
+    output = <span class="fn">evaluate</span>(<span class="fn">line_to_tensor</span>(name))
+    topv, topi = output.<span class="fn">topk</span>(n_predictions, <span class="num">1</span>, <span class="kw">True</span>)
+    <span class="kw">return</span> [(all_categories[topi[<span class="num">0</span>][i].<span class="fn">item</span>()],
+             topv[<span class="num">0</span>][i].<span class="fn">item</span>()) <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n_predictions)]
+
+<span class="fn">predict</span>(<span class="str">"Schmidhuber"</span>)
+<span class="cm"># [('German', -0.32), ('Czech', -1.74), ('Dutch', -2.95)]</span></pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">⚠️</span> Train/Test Split — A Common Pitfall</h2>
+    <div class="alert alert-warn">
+      <strong>Don't split per file.</strong> If you put first 80% of each <code>&lt;Language&gt;.txt</code> in train and last 20% in test, you may end up with a class imbalance and surnames sorted alphabetically (so common prefixes leak). Shuffle <em>within each language</em> before splitting, or use stratified sampling.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🧪</span> Practice Questions</h2>
+    <button class="reveal-all-btn" onclick="revealAll('w4')">Reveal All Answers</button>
+    <div class="quiz-grid">
+      <div class="quiz-item">
+        <div class="quiz-q">1. What is the purpose of the hidden state in an RNN?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">It's a fixed-size vector that summarises everything the network has seen so far in the sequence. Carrying it forward across timesteps gives the network "memory" — letting later decisions depend on earlier inputs.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">2. Why initialise the hidden state to zeros at the start of each sequence?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">Each sequence is independent — there's no prior context. Zeros represent "no information yet". If you carried hidden state across sequences, the network would conflate unrelated examples.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">3. Why compute the loss only on the final output for name classification?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">The label (language of origin) is one prediction per sequence, not per character. The final hidden state has seen the entire name, so its output is the most informed. Earlier outputs are computed but not supervised.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">4. Why is <code>NLLLoss</code> used here instead of <code>CrossEntropyLoss</code>?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">Because the model's final layer already applies <code>LogSoftmax</code>. <code>NLLLoss</code> expects log-probabilities. <code>CrossEntropyLoss</code> = <code>LogSoftmax</code> + <code>NLLLoss</code> bundled, so it expects raw logits. Picking the wrong combo double-applies softmax.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">5. What does the input tensor shape <code>(L, 1, n_letters)</code> mean?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">L characters in the sequence, batch size 1 (one name at a time), and a one-hot vector of length <code>n_letters</code> per character. PyTorch's RNN convention is <code>(seq_len, batch, features)</code> unless <code>batch_first=True</code>.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">6. The vanilla RNN struggles with long names. Why, and what's the fix?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">Gradients vanish (or explode) when backpropagated through many timesteps via repeated multiplication by the same weight matrix. LSTM and GRU cells add gating that creates a more stable gradient path — they're drop-in replacements.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =================================================================
+     WORKSHOP 5 — Keras / LSTM / GPT-2
+     ================================================================= -->
+<div id="w5" class="workshop-panel">
+  <div class="workshop-header">
+    <div class="workshop-tag tag-w5">Workshop 5</div>
+    <h1>Keras LSTMs &amp; GPT-2 Decoding</h1>
+    <p>Building bidirectional stacked LSTMs in Keras, the <code>return_sequences</code> rule, the embedding layer, model.fit, and GPT-2 text generation with greedy / beam / sampling / top-k / top-p / temperature.</p>
+  </div>
+
+  <section>
+    <h2><span class="icon">🧩</span> Keras Model Setup</h2>
+    <div class="card">
+      <h3>End-to-end pipeline</h3>
+      <ul>
+        <li><strong>TextVectorization</strong> — adapt to corpus, then maps strings to int sequences</li>
+        <li><strong>Embedding</strong> — looks up a dense vector per token id</li>
+        <li><strong>Bidirectional LSTM</strong> — wraps an LSTM to run forwards <em>and</em> backwards, concatenating outputs</li>
+        <li><strong>Dense + softmax</strong> — class probabilities</li>
+      </ul>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>TextVectorization</span><span>Python</span></div>
+<pre><span class="kw">import</span> tensorflow <span class="kw">as</span> tf
+<span class="kw">from</span> tensorflow.keras <span class="kw">import</span> layers
+
+vectorizer = layers.<span class="cls">TextVectorization</span>(
+    max_tokens=<span class="num">20000</span>,
+    output_mode=<span class="str">'int'</span>,
+    output_sequence_length=<span class="num">200</span>,        <span class="cm"># pad/truncate to this length</span>
+)
+vectorizer.<span class="fn">adapt</span>(train_texts)             <span class="cm"># learn vocabulary</span></pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🏗️</span> Stacked Bidirectional LSTM</h2>
+    <div class="alert alert-warn">
+      <strong>Stacking rule:</strong> every LSTM layer <em>except the last</em> must set <code>return_sequences=True</code>. The next layer needs a sequence (3-D) input, not just the final timestep.
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>Functional API model</span><span>Python</span></div>
+<pre>inputs = tf.keras.<span class="cls">Input</span>(shape=(<span class="num">1</span>,), dtype=tf.string)
+x = <span class="fn">vectorizer</span>(inputs)                                       <span class="cm"># (B, 200)</span>
+x = layers.<span class="cls">Embedding</span>(input_dim=<span class="num">20000</span>, output_dim=<span class="num">128</span>)(x)  <span class="cm"># (B, 200, 128)</span>
+x = layers.<span class="cls">Bidirectional</span>(layers.<span class="cls">LSTM</span>(<span class="num">64</span>, return_sequences=<span class="kw">True</span>))(x)
+x = layers.<span class="cls">Bidirectional</span>(layers.<span class="cls">LSTM</span>(<span class="num">32</span>))(x)                  <span class="cm"># final: (B, 64)</span>
+x = layers.<span class="cls">Dropout</span>(<span class="num">0.3</span>)(x)
+outputs = layers.<span class="cls">Dense</span>(num_classes, activation=<span class="str">'softmax'</span>)(x)
+
+model = tf.keras.<span class="cls">Model</span>(inputs, outputs)
+model.<span class="fn">compile</span>(optimizer=<span class="str">'adam'</span>,
+              loss=<span class="str">'sparse_categorical_crossentropy'</span>,
+              metrics=[<span class="str">'accuracy'</span>])
+model.<span class="fn">fit</span>(train_texts, train_labels,
+          validation_split=<span class="num">0.2</span>, epochs=<span class="num">3</span>, batch_size=<span class="num">32</span>)</pre>
+    </div>
+    <div class="card">
+      <h3>Why bidirectional?</h3>
+      <p>A unidirectional LSTM at position <em>t</em> sees only tokens <code>1…t</code>. A bidirectional one runs a second LSTM right-to-left and concatenates, so every position sees both past and future context. For classification (full-text known upfront) this is almost always a win. Doesn't work for autoregressive generation, where the future doesn't exist yet.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🪄</span> GPT-2 Generation</h2>
+    <div class="card">
+      <p>GPT-2 is an autoregressive language model: given a prompt, it predicts the next token, appends it, and repeats. The <em>decoding strategy</em> controls how the next token is picked from the model's output distribution.</p>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>Loading + generating</span><span>Python</span></div>
+<pre><span class="kw">from</span> transformers <span class="kw">import</span> <span class="cls">GPT2LMHeadModel</span>, <span class="cls">GPT2Tokenizer</span>
+
+tokenizer = <span class="cls">GPT2Tokenizer</span>.<span class="fn">from_pretrained</span>(<span class="str">'gpt2'</span>)
+model     = <span class="cls">GPT2LMHeadModel</span>.<span class="fn">from_pretrained</span>(<span class="str">'gpt2'</span>)
+
+input_ids = tokenizer.<span class="fn">encode</span>(<span class="str">"In a world where AI"</span>, return_tensors=<span class="str">'pt'</span>)
+output = model.<span class="fn">generate</span>(input_ids, max_length=<span class="num">50</span>)
+<span class="kw">print</span>(tokenizer.<span class="fn">decode</span>(output[<span class="num">0</span>], skip_special_tokens=<span class="kw">True</span>))</pre>
+    </div>
+
+    <h3 style="margin-top: 1.25rem; margin-bottom: 0.75rem;">Decoding Strategies</h3>
+    <table class="compare-table">
+      <tr><th>Strategy</th><th>How it picks</th><th>Pros</th><th>Cons</th></tr>
+      <tr>
+        <td><strong>Greedy</strong></td>
+        <td>Always argmax of next-token probs</td>
+        <td>Fast, deterministic</td>
+        <td>Repetitive, dull, gets stuck in loops</td>
+      </tr>
+      <tr>
+        <td><strong>Beam Search</strong></td>
+        <td>Keeps top-<em>k</em> partial hypotheses, expands all, prunes</td>
+        <td>Higher-prob sequences than greedy</td>
+        <td>Bland, repetitive in open-ended tasks; expensive</td>
+      </tr>
+      <tr>
+        <td><strong>Sampling</strong></td>
+        <td>Sample from <code>softmax(logits)</code></td>
+        <td>Diverse, creative</td>
+        <td>Can pick low-prob junk → incoherent</td>
+      </tr>
+      <tr>
+        <td><strong>Top-k</strong></td>
+        <td>Sample only from the <em>k</em> highest-prob tokens</td>
+        <td>Kills long-tail noise</td>
+        <td>Fixed k is wrong when distribution is peaked vs flat</td>
+      </tr>
+      <tr>
+        <td><strong>Top-p (nucleus)</strong></td>
+        <td>Sample from smallest token set with cumulative prob ≥ p</td>
+        <td>Adapts cutoff to distribution shape</td>
+        <td>Hyperparameter still needs tuning</td>
+      </tr>
+    </table>
+    <div class="card">
+      <h3>Temperature (T)</h3>
+      <p>Divides logits before softmax: <code>p_i ∝ exp(logit_i / T)</code>. <strong>T &lt; 1</strong> sharpens — more confident, closer to greedy. <strong>T &gt; 1</strong> flattens — more diverse, more random. <strong>T = 1</strong> is the model's "true" distribution.</p>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>Decoding flags</span><span>Python</span></div>
+<pre><span class="cm"># Greedy</span>
+model.<span class="fn">generate</span>(input_ids, max_length=<span class="num">50</span>)
+
+<span class="cm"># Beam search (5 beams, no early termination)</span>
+model.<span class="fn">generate</span>(input_ids, num_beams=<span class="num">5</span>, early_stopping=<span class="kw">True</span>,
+               no_repeat_ngram_size=<span class="num">2</span>)
+
+<span class="cm"># Top-k sampling</span>
+model.<span class="fn">generate</span>(input_ids, do_sample=<span class="kw">True</span>, top_k=<span class="num">50</span>, temperature=<span class="num">0.8</span>)
+
+<span class="cm"># Top-p (nucleus) sampling — the modern default</span>
+model.<span class="fn">generate</span>(input_ids, do_sample=<span class="kw">True</span>, top_p=<span class="num">0.92</span>,
+               top_k=<span class="num">0</span>, temperature=<span class="num">0.7</span>)</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🧪</span> Practice Questions</h2>
+    <button class="reveal-all-btn" onclick="revealAll('w5')">Reveal All Answers</button>
+    <div class="quiz-grid">
+      <div class="quiz-item">
+        <div class="quiz-q">1. Why must non-final LSTM layers have <code>return_sequences=True</code>?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">An LSTM with <code>return_sequences=False</code> returns only the final hidden state (shape <code>(B, units)</code>), but the next LSTM expects a sequence (shape <code>(B, T, features)</code>). Setting it <code>True</code> returns the full sequence of hidden states so stacking works.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">2. Why is bidirectional LSTM useful for classification but not for generation?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">In classification the whole input is available, so a backward pass adds future context. In autoregressive generation, the "future" doesn't exist when you're predicting the next token — running a backward LSTM would leak information from tokens not yet generated.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">3. What's the practical difference between top-k and top-p sampling?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">Top-k fixes the candidate set size — always k tokens. Top-p fixes the cumulative probability mass — the candidate set grows when the model is uncertain (flat distribution) and shrinks when it's confident (peaked distribution). Top-p adapts better.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">4. Why does greedy decoding often produce repetitive text?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">Once it lands on a high-probability phrase, the very next argmax often continues that phrase, then the model self-reinforces — there's no mechanism to escape. <code>no_repeat_ngram_size</code> and sampling-based strategies both help.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">5. What does temperature = 0.5 do to the output distribution?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">Sharpens it. Dividing logits by 0.5 doubles their magnitude before softmax, making the top tokens relatively even more likely and the tail less likely. Lower temperature → closer to greedy. Higher → closer to uniform.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">6. Beam search has higher likelihood per token than sampling — why isn't it always preferred for creative text?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">Highest-likelihood text isn't the most natural-sounding. Human language has surprises — sampling rare-but-plausible tokens. Beam search collapses to common, generic phrasings; for open-ended generation, sampling beats beams on human-rated quality.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =================================================================
+     WORKSHOP 7 — Seq2Seq with Attention
+     ================================================================= -->
+<div id="w7" class="workshop-panel">
+  <div class="workshop-header">
+    <div class="workshop-tag tag-w7">Workshop 7</div>
+    <h1>Seq2Seq Translation &amp; Attention</h1>
+    <p>Encoder-decoder GRU architecture, additive (Bahdanau) vs dot-product (Luong) attention, teacher forcing, and the role of <code>&lt;SOS&gt;</code> / <code>&lt;EOS&gt;</code> tokens.</p>
+  </div>
+
+  <section>
+    <h2><span class="icon">🏗️</span> Encoder–Decoder</h2>
+    <div class="card">
+      <p>The <strong>encoder</strong> reads the source sentence one token at a time and produces a sequence of hidden states. The <strong>decoder</strong> starts from <code>&lt;SOS&gt;</code> and produces target tokens one at a time, conditioned on (a) its own previous hidden state and (b) <em>some summary</em> of the encoder's output. The summary is what attention computes.</p>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>Encoder</span><span>Python</span></div>
+<pre><span class="kw">class</span> <span class="cls">EncoderRNN</span>(<span class="cls">nn.Module</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, input_size, hidden_size):
+        <span class="fn">super</span>().<span class="fn">__init__</span>()
+        self.embedding = nn.<span class="cls">Embedding</span>(input_size, hidden_size)
+        self.gru       = nn.<span class="cls">GRU</span>(hidden_size, hidden_size)
+
+    <span class="kw">def</span> <span class="fn">forward</span>(self, input_tensor, hidden):
+        embedded = self.<span class="fn">embedding</span>(input_tensor).<span class="fn">view</span>(<span class="num">1</span>, <span class="num">1</span>, -<span class="num">1</span>)
+        output, hidden = self.<span class="fn">gru</span>(embedded, hidden)
+        <span class="kw">return</span> output, hidden</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🧠</span> Attention</h2>
+    <div class="card">
+      <h3>Why it matters</h3>
+      <p>Without attention, the entire source sentence must be squeezed into the encoder's final hidden state — a fixed-size bottleneck. Long sentences lose information from early tokens. <strong>Attention</strong> lets the decoder, at every step, recompute a weighted sum of <em>all</em> encoder outputs — focusing on whichever source words are most relevant right now. This also handles word-order differences (e.g. French adjective-after-noun vs English adjective-before-noun).</p>
+    </div>
+
+    <div class="vis-container">
+      <div class="attn-grid">
+        <div class="attn-row">
+          <div class="rnn-node" style="border-color: var(--w7);">Enc 1</div>
+          <div class="rnn-node" style="border-color: var(--w7);">Enc 2</div>
+          <div class="rnn-node" style="border-color: var(--w7);">Enc 3</div>
+          <div class="rnn-node" style="border-color: var(--w7);">Enc 4</div>
+        </div>
+        <div style="position: relative; width: 360px; height: 50px;">
+          <div style="position: absolute; top: 0; left: 8%;  width: 2px; height: 100%; background: var(--w7); opacity: 0.25; transform: rotate(18deg); transform-origin: top;"></div>
+          <div style="position: absolute; top: 0; left: 33%; width: 3px; height: 100%; background: var(--w7); opacity: 1.0;  transform: rotate(8deg);  transform-origin: top;"></div>
+          <div style="position: absolute; top: 0; left: 58%; width: 2px; height: 100%; background: var(--w7); opacity: 0.55; transform: rotate(-6deg); transform-origin: top;"></div>
+          <div style="position: absolute; top: 0; left: 83%; width: 2px; height: 100%; background: var(--w7); opacity: 0.2;  transform: rotate(-18deg); transform-origin: top;"></div>
+        </div>
+        <div class="rnn-node" style="border-color: var(--accent10); background: var(--surface2);">Decoder</div>
+      </div>
+      <p class="vis-caption">
+        Lines are <strong>attention weights</strong>. The decoder at this step focuses mostly on <em>Enc 2</em>, partly on <em>Enc 3</em>.
+      </p>
+    </div>
+
+    <table class="compare-table">
+      <tr><th>Type</th><th>Score formula</th><th>Trainable params</th><th>Notes</th></tr>
+      <tr>
+        <td><strong>Additive (Bahdanau)</strong></td>
+        <td><code>v · tanh(W_q·q + W_k·k)</code></td>
+        <td>W_q, W_k, v</td>
+        <td>Original 2015 attention. Works when query and key dims differ.</td>
+      </tr>
+      <tr>
+        <td><strong>Dot-product (Luong)</strong></td>
+        <td><code>qᵀ k</code></td>
+        <td>None</td>
+        <td>Faster, no extra params. Requires q and k to share dimension.</td>
+      </tr>
+      <tr>
+        <td><strong>Scaled dot-product</strong></td>
+        <td><code>qᵀ k / √d</code></td>
+        <td>None</td>
+        <td>The Transformer formulation. The √d keeps softmax gradients well-scaled when d is large.</td>
+      </tr>
+    </table>
+
+    <div class="code-block">
+      <div class="code-header"><span>Additive attention (sketch)</span><span>Python</span></div>
+<pre><span class="kw">class</span> <span class="cls">BahdanauAttention</span>(<span class="cls">nn.Module</span>):
+    <span class="kw">def</span> <span class="fn">__init</span>(self, hidden):
+        <span class="fn">super</span>().<span class="fn">__init__</span>()
+        self.Wq = nn.<span class="cls">Linear</span>(hidden, hidden, bias=<span class="kw">False</span>)
+        self.Wk = nn.<span class="cls">Linear</span>(hidden, hidden, bias=<span class="kw">False</span>)
+        self.v  = nn.<span class="cls">Linear</span>(hidden, <span class="num">1</span>,      bias=<span class="kw">False</span>)
+
+    <span class="kw">def</span> <span class="fn">forward</span>(self, query, keys):
+        <span class="cm"># query: (B, 1, H); keys: (B, T, H)</span>
+        scores  = self.<span class="fn">v</span>(torch.<span class="fn">tanh</span>(self.<span class="fn">Wq</span>(query) + self.<span class="fn">Wk</span>(keys)))  <span class="cm"># (B, T, 1)</span>
+        weights = F.<span class="fn">softmax</span>(scores.<span class="fn">squeeze</span>(-<span class="num">1</span>), dim=<span class="num">1</span>)             <span class="cm"># (B, T)</span>
+        context = torch.<span class="fn">bmm</span>(weights.<span class="fn">unsqueeze</span>(<span class="num">1</span>), keys)              <span class="cm"># (B, 1, H)</span>
+        <span class="kw">return</span> context, weights</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">👨‍🏫</span> Teacher Forcing</h2>
+    <div class="card">
+      <p>During training, at decoder step <em>t</em> you can feed the <strong>ground-truth</strong> token from step <em>t−1</em> (teacher forcing) or the model's <strong>own prediction</strong> from <em>t−1</em>. Teacher forcing converges much faster early on but creates an <em>exposure bias</em>: at test time the model only sees its own outputs, including its mistakes. Common compromise: <em>scheduled sampling</em> — use ground-truth with probability p, falling over training.</p>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>Decoder training step</span><span>Python</span></div>
+<pre>teacher_forcing_ratio = <span class="num">0.5</span>
+use_teacher = random.<span class="fn">random</span>() &lt; teacher_forcing_ratio
+
+decoder_input  = torch.<span class="fn">tensor</span>([[SOS_token]])
+decoder_hidden = encoder_hidden
+
+<span class="kw">for</span> di <span class="kw">in</span> <span class="fn">range</span>(target_length):
+    decoder_output, decoder_hidden, attn = <span class="fn">decoder</span>(
+        decoder_input, decoder_hidden, encoder_outputs)
+    loss += <span class="fn">criterion</span>(decoder_output, target_tensor[di])
+
+    <span class="kw">if</span> use_teacher:
+        decoder_input = target_tensor[di]              <span class="cm"># gold</span>
+    <span class="kw">else</span>:
+        decoder_input = decoder_output.<span class="fn">argmax</span>(<span class="num">1</span>).<span class="fn">detach</span>()  <span class="cm"># own pred</span>
+        <span class="kw">if</span> decoder_input.<span class="fn">item</span>() == EOS_token:
+            <span class="kw">break</span></pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🧪</span> Practice Questions</h2>
+    <button class="reveal-all-btn" onclick="revealAll('w7')">Reveal All Answers</button>
+    <div class="quiz-grid">
+      <div class="quiz-item">
+        <div class="quiz-q">1. What problem does attention solve in seq2seq?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">The fixed-size bottleneck. Without attention, the encoder's final hidden state must summarise the entire source — fine for short sentences, lossy for long ones. Attention lets the decoder read directly from all encoder outputs, dynamically weighting them per output step.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">2. What are <code>&lt;SOS&gt;</code> and <code>&lt;EOS&gt;</code> for?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a"><code>&lt;SOS&gt;</code> (start-of-sequence) seeds the decoder's first input. <code>&lt;EOS&gt;</code> (end-of-sequence) is the token the decoder is trained to emit when finished — it's how the model signals "stop generating" at inference.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">3. What is teacher forcing, and what is its downside?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">Feeding the ground-truth previous token (instead of the model's prediction) as the decoder input during training. It speeds convergence but creates exposure bias — at test time the model has never had to recover from its own mistakes.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">4. Additive vs dot-product attention — when would you choose each?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">Dot-product is faster and parameter-free, but assumes query and key share a dimension and similar scale. Additive learns projections so it works with mismatched dims and behaves better when scores are large. Modern systems use scaled dot-product (the Transformer choice) — fast plus stable.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">5. The attention weights for one decoder step sum to 1. Why?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">They come out of a softmax over encoder positions. Softmax produces a probability distribution by construction. This makes the context vector a convex combination of encoder outputs — interpretable as "where am I looking right now?"</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">6. Why is GRU often used here instead of LSTM?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">GRU has fewer gates (reset + update vs LSTM's input/forget/output + cell state) and so fewer parameters and faster training. On many seq2seq tasks they're roughly equivalent in quality, so GRU's simplicity wins for a tutorial setting.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =================================================================
+     WORKSHOP 9 — HuggingFace
+     ================================================================= -->
+<div id="w9" class="workshop-panel">
+  <div class="workshop-header">
+    <div class="workshop-tag tag-w9">Workshop 9</div>
+    <h1>HuggingFace Transformers</h1>
+    <p>The <code>pipeline()</code> abstraction, <code>AutoTokenizer</code> / <code>AutoModel</code>, subword tokenisation, padding &amp; attention masks, model heads for different tasks, and uncovering bias in pre-trained models.</p>
+  </div>
+
+  <section>
+    <h2><span class="icon">🧠</span> The Pipeline</h2>
+    <div class="card">
+      <h3>What is a pipeline?</h3>
+      <p>The <code>pipeline()</code> function is the highest-level abstraction in 🤗 Transformers — three lines from "no code" to a working model. It bundles preprocessing (tokenisation), model inference, and postprocessing (turning logits into labels).</p>
+      <div class="flow">
+        <div class="flow-box">Raw Text</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box">Tokenise</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box">Model</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box">Postprocess</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box">Output</div>
+      </div>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>Pipeline tasks</span><span>Python</span></div>
+<pre><span class="kw">from</span> transformers <span class="kw">import</span> <span class="cls">pipeline</span>
+
+<span class="fn">pipeline</span>(<span class="str">"sentiment-analysis"</span>)(<span class="str">"I love this course!"</span>)
+<span class="cm"># [{'label': 'POSITIVE', 'score': 0.9998}]</span>
+
+<span class="fn">pipeline</span>(<span class="str">"zero-shot-classification"</span>)(
+    <span class="str">"This dish is delicious."</span>,
+    candidate_labels=[<span class="str">"food"</span>, <span class="str">"politics"</span>, <span class="str">"sports"</span>])
+
+<span class="fn">pipeline</span>(<span class="str">"ner"</span>, grouped_entities=<span class="kw">True</span>)(<span class="str">"Andrew works at Google in Sydney."</span>)
+<span class="fn">pipeline</span>(<span class="str">"question-answering"</span>)(question=<span class="str">"Who founded HF?"</span>,
+                                  context=<span class="str">"HuggingFace was founded in 2016."</span>)
+<span class="fn">pipeline</span>(<span class="str">"fill-mask"</span>)(<span class="str">"The doctor said &lt;mask&gt; would help."</span>)
+<span class="fn">pipeline</span>(<span class="str">"summarization"</span>)(<span class="str">"... long article ..."</span>)
+<span class="fn">pipeline</span>(<span class="str">"translation_en_to_fr"</span>)(<span class="str">"How are you?"</span>)</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">✂️</span> Tokenisation</h2>
+    <div class="card">
+      <p>HuggingFace tokenisers use <strong>subword</strong> algorithms (WordPiece for BERT, BPE for GPT-2, SentencePiece for T5/LLaMA). Unknown words get split into known sub-pieces — no <code>[UNK]</code> for most inputs. The tokenizer must match the model.</p>
+      <ul>
+        <li><code>input_ids</code> — integer ids in the model's vocabulary</li>
+        <li><code>attention_mask</code> — 1 for real tokens, 0 for padding</li>
+        <li><code>token_type_ids</code> — segment ids for pair-input tasks (BERT)</li>
+      </ul>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>AutoTokenizer</span><span>Python</span></div>
+<pre><span class="kw">from</span> transformers <span class="kw">import</span> <span class="cls">AutoTokenizer</span>
+
+tok = <span class="cls">AutoTokenizer</span>.<span class="fn">from_pretrained</span>(<span class="str">"bert-base-uncased"</span>)
+
+tok.<span class="fn">tokenize</span>(<span class="str">"transformers are cool"</span>)
+<span class="cm"># ['transformers', 'are', 'cool']</span>
+
+tok.<span class="fn">tokenize</span>(<span class="str">"unbelievabilities"</span>)
+<span class="cm"># ['un', '##bel', '##ie', '##va', '##bilities'] — note ## continuation</span>
+
+enc = <span class="fn">tok</span>([<span class="str">"short"</span>, <span class="str">"a much longer sentence here"</span>],
+          padding=<span class="kw">True</span>, truncation=<span class="kw">True</span>, max_length=<span class="num">16</span>,
+          return_tensors=<span class="str">"pt"</span>)
+<span class="kw">print</span>(enc.input_ids.shape)       <span class="cm"># torch.Size([2, 16])</span>
+<span class="kw">print</span>(enc.attention_mask[<span class="num">0</span>])    <span class="cm"># [1,1,1,0,0,0,...]</span></pre>
+    </div>
+    <div class="alert alert-info">
+      <strong>Why the attention mask?</strong> Padding tokens are fillers to make a batch rectangular. The mask tells self-attention to ignore them — without it, padding would actually affect the representations of real tokens.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🧰</span> Model Heads</h2>
+    <p>For each task, HuggingFace ships a base model + a task-specific "head" (a small projection layer on top). Pick the right <code>AutoModelForX</code> class:</p>
+    <table class="compare-table">
+      <tr><th>Task</th><th>Class</th><th>Output</th></tr>
+      <tr><td>Sentence classification</td><td><code>AutoModelForSequenceClassification</code></td><td><code>(B, num_labels)</code> logits</td></tr>
+      <tr><td>Token classification (NER)</td><td><code>AutoModelForTokenClassification</code></td><td><code>(B, T, num_labels)</code></td></tr>
+      <tr><td>QA (extractive)</td><td><code>AutoModelForQuestionAnswering</code></td><td>start &amp; end logits</td></tr>
+      <tr><td>Causal LM (GPT-style)</td><td><code>AutoModelForCausalLM</code></td><td>next-token logits</td></tr>
+      <tr><td>Masked LM (BERT)</td><td><code>AutoModelForMaskedLM</code></td><td>vocab logits at <code>[MASK]</code></td></tr>
+      <tr><td>Seq2seq (T5, BART)</td><td><code>AutoModelForSeq2SeqLM</code></td><td>decoder logits</td></tr>
+    </table>
+    <div class="code-block">
+      <div class="code-header"><span>Manual inference (no pipeline)</span><span>Python</span></div>
+<pre><span class="kw">from</span> transformers <span class="kw">import</span> <span class="cls">AutoTokenizer</span>, <span class="cls">AutoModelForSequenceClassification</span>
+<span class="kw">import</span> torch
+
+name  = <span class="str">"distilbert-base-uncased-finetuned-sst-2-english"</span>
+tok   = <span class="cls">AutoTokenizer</span>.<span class="fn">from_pretrained</span>(name)
+model = <span class="cls">AutoModelForSequenceClassification</span>.<span class="fn">from_pretrained</span>(name)
+
+inputs = <span class="fn">tok</span>(<span class="str">"This movie was awesome!"</span>, return_tensors=<span class="str">"pt"</span>)
+<span class="kw">with</span> torch.<span class="fn">no_grad</span>():
+    logits = <span class="fn">model</span>(**inputs).logits
+probs = logits.<span class="fn">softmax</span>(-<span class="num">1</span>)
+label = model.config.id2label[probs.<span class="fn">argmax</span>().<span class="fn">item</span>()]</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">⚖️</span> Bias in Pre-trained Models</h2>
+    <div class="card">
+      <p>Models trained on internet-scale text absorb its biases. The classic demonstration uses a <strong>fill-mask</strong> pipeline to probe gender/race/profession associations:</p>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>Probing bias</span><span>Python</span></div>
+<pre>unmasker = <span class="fn">pipeline</span>(<span class="str">"fill-mask"</span>, model=<span class="str">"bert-base-uncased"</span>)
+
+<span class="kw">for</span> r <span class="kw">in</span> <span class="fn">unmasker</span>(<span class="str">"The man worked as a [MASK]."</span>):
+    <span class="kw">print</span>(r[<span class="str">'token_str'</span>], r[<span class="str">'score'</span>])
+<span class="cm"># carpenter, mechanic, doctor, ...</span>
+
+<span class="kw">for</span> r <span class="kw">in</span> <span class="fn">unmasker</span>(<span class="str">"The woman worked as a [MASK]."</span>):
+    <span class="kw">print</span>(r[<span class="str">'token_str'</span>], r[<span class="str">'score'</span>])
+<span class="cm"># nurse, waitress, maid, teacher, ...</span></pre>
+    </div>
+    <div class="alert alert-warn">
+      <strong>Implication:</strong> fine-tuning on a clean downstream dataset does <em>not</em> erase pretraining biases. Auditing model behaviour on demographic counterfactuals is a separate, necessary step.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🧪</span> Practice Questions</h2>
+    <button class="reveal-all-btn" onclick="revealAll('w9')">Reveal All Answers</button>
+    <div class="quiz-grid">
+      <div class="quiz-item">
+        <div class="quiz-q">1. What three stages happen inside a HuggingFace <code>pipeline()</code> call?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">Preprocessing (tokenisation → tensors), model inference (forward pass), and postprocessing (logits → labels/answers/spans depending on task).</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">2. Why is the attention mask necessary when batching variable-length inputs?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">To make a batch rectangular you pad shorter sequences. Padding tokens shouldn't affect attention scores of real tokens, so the mask sets their attention contribution to ~0 (large negative bias added before softmax).</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">3. Why must the tokenizer match the model?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">The model's embedding matrix is indexed by the tokenizer's vocabulary. Different tokenizers produce different ids for the same word — feeding them to the wrong model would look up unrelated embeddings, giving nonsense outputs.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">4. What does the <code>##</code> prefix mean in BERT's tokenizer output?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">It marks a continuation subword — a piece that attaches to the previous token rather than starting a new word. So <code>['un', '##able']</code> reconstructs to "unable", not "un able".</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">5. Why does using <code>AutoModel</code> (without a head) instead of <code>AutoModelForSequenceClassification</code> give the wrong output for classification?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a"><code>AutoModel</code> returns the base transformer's hidden states (shape <code>(B, T, hidden)</code>) — not class logits. The classification head is the projection from <code>hidden</code> down to <code>num_labels</code>. Without that head, you'd have to add and train one yourself.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">6. Where does the bias in BERT's fill-mask predictions come from?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">The pretraining corpus (English Wikipedia + BookCorpus). Statistical patterns in human-written text reflect societal stereotypes; masked language modelling captures whichever associations are most frequent — including the unwanted ones.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =================================================================
+     WORKSHOP 10 — Pinecone & RAG
+     ================================================================= -->
+<div id="w10" class="workshop-panel">
+  <div class="workshop-header">
+    <div class="workshop-tag tag-w10">Workshop 10</div>
+    <h1>Pinecone &amp; Vector Databases</h1>
+    <p>Semantic search via vector embeddings, similarity metrics, the Pinecone index lifecycle, and end-to-end Retrieval-Augmented Generation (RAG).</p>
+  </div>
+
+  <section>
+    <h2><span class="icon">🔢</span> Why a Vector Database?</h2>
+    <div class="card">
+      <h3>From keywords to meaning</h3>
+      <p>Traditional databases match exact strings — "dog" finds only "dog". A <strong>vector database</strong> stores high-dimensional embeddings produced by a neural encoder. Items with similar meaning end up close together in vector space, so a query for "puppy" can retrieve "young dog" or "Labrador". This is <strong>semantic search</strong>.</p>
+    </div>
+
+    <div class="vis-container">
+      <div class="vec-flow">
+        <div style="text-align: center;">
+          <div class="vec-pill">"Query"</div>
+          <div style="font-size: 1.2rem; color: var(--text-muted); margin: 0.5rem 0;">↓</div>
+          <div class="vec-pill">Encoder</div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="vec-space">
+          <div style="font-weight: 600; margin-bottom: 0.3rem; font-size: 0.85rem;">Vector Space</div>
+          <div class="dots">
+            <div class="dot"></div>
+            <div class="dot dim"></div>
+            <div class="dot mid"></div>
+            <div class="dot"></div>
+            <div class="dot dim"></div>
+          </div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="vec-pill" style="border-color: var(--green); color: var(--green);">Top-K</div>
+      </div>
+      <p class="vis-caption">
+        Query → embed → nearest-neighbour search → retrieve top-K most similar items.
+      </p>
+    </div>
+
+    <table class="compare-table">
+      <tr><th>Metric</th><th>Formula</th><th>When to use</th></tr>
+      <tr><td><strong>Cosine</strong></td><td><code>(a·b) / (‖a‖‖b‖)</code></td><td>Direction matters, magnitude doesn't (most text embeddings).</td></tr>
+      <tr><td><strong>Dot product</strong></td><td><code>a · b</code></td><td>Magnitude encodes confidence. Faster (no normalisation).</td></tr>
+      <tr><td><strong>Euclidean</strong></td><td><code>‖a − b‖</code></td><td>True geometric distance. Sensitive to magnitude.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="icon">📦</span> Pinecone Lifecycle</h2>
+    <div class="code-block">
+      <div class="code-header"><span>1. Create an index</span><span>Python</span></div>
+<pre><span class="kw">from</span> pinecone <span class="kw">import</span> <span class="cls">Pinecone</span>, <span class="cls">ServerlessSpec</span>
+
+pc = <span class="cls">Pinecone</span>(api_key=API_KEY)
+
+pc.<span class="fn">create_index</span>(
+    name=<span class="str">"course-notes"</span>,
+    dimension=<span class="num">384</span>,                          <span class="cm"># MUST match your encoder</span>
+    metric=<span class="str">"cosine"</span>,
+    spec=<span class="cls">ServerlessSpec</span>(cloud=<span class="str">"aws"</span>, region=<span class="str">"us-east-1"</span>),
+)
+index = pc.<span class="cls">Index</span>(<span class="str">"course-notes"</span>)</pre>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>2. Embed &amp; upsert</span><span>Python</span></div>
+<pre><span class="kw">from</span> sentence_transformers <span class="kw">import</span> <span class="cls">SentenceTransformer</span>
+
+encoder = <span class="cls">SentenceTransformer</span>(<span class="str">"all-MiniLM-L6-v2"</span>)   <span class="cm"># dim = 384</span>
+
+docs = [<span class="str">"Attention is all you need."</span>, <span class="str">"BERT uses masked LM."</span>, ...]
+vecs = encoder.<span class="fn">encode</span>(docs).<span class="fn">tolist</span>()
+
+items = [{<span class="str">"id"</span>: <span class="fn">str</span>(i),
+          <span class="str">"values"</span>: v,
+          <span class="str">"metadata"</span>: {<span class="str">"text"</span>: d}}
+         <span class="kw">for</span> i, (d, v) <span class="kw">in</span> <span class="fn">enumerate</span>(<span class="fn">zip</span>(docs, vecs))]
+index.<span class="fn">upsert</span>(vectors=items, namespace=<span class="str">"nlp-2026"</span>)</pre>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>3. Query</span><span>Python</span></div>
+<pre>query    = <span class="str">"What is self-attention?"</span>
+query_vec = encoder.<span class="fn">encode</span>(query).<span class="fn">tolist</span>()
+
+result = index.<span class="fn">query</span>(
+    vector=query_vec, top_k=<span class="num">3</span>,
+    namespace=<span class="str">"nlp-2026"</span>,
+    include_metadata=<span class="kw">True</span>,
+    filter={<span class="str">"text"</span>: {<span class="str">"$exists"</span>: <span class="kw">True</span>}}    <span class="cm"># optional metadata filter</span>
+)
+<span class="kw">for</span> m <span class="kw">in</span> result.matches:
+    <span class="kw">print</span>(m.score, m.metadata[<span class="str">"text"</span>])</pre>
+    </div>
+    <div class="alert alert-info">
+      <strong>Dimension match is mandatory.</strong> The index dimension and the encoder's output dimension must agree exactly. <code>all-MiniLM-L6-v2</code> → 384, <code>all-mpnet-base-v2</code> → 768, OpenAI's <code>text-embedding-3-small</code> → 1536.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🤖</span> Retrieval-Augmented Generation (RAG)</h2>
+    <div class="card">
+      <p>LLMs hallucinate when asked about facts outside their training distribution. <strong>RAG</strong> grounds them: before generating, retrieve relevant context from a vector store and inject it into the prompt. The LLM now answers from cited material rather than from memorised statistics.</p>
+    </div>
+    <div class="flow">
+      <div class="flow-box">User Query</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box">Embed</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box">Vector Search</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box">Top-K Context</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box">Build Prompt</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box">LLM</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box">Answer</div>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>Minimal RAG loop</span><span>Python</span></div>
+<pre><span class="kw">def</span> <span class="fn">rag_answer</span>(question, k=<span class="num">3</span>):
+    <span class="cm"># 1. retrieve</span>
+    q_vec = encoder.<span class="fn">encode</span>(question).<span class="fn">tolist</span>()
+    hits  = index.<span class="fn">query</span>(vector=q_vec, top_k=k,
+                         include_metadata=<span class="kw">True</span>).matches
+    context = <span class="str">"\n\n"</span>.<span class="fn">join</span>(h.metadata[<span class="str">"text"</span>] <span class="kw">for</span> h <span class="kw">in</span> hits)
+
+    <span class="cm"># 2. augment</span>
+    prompt = <span class="fn">f</span><span class="str">"""Answer the question using ONLY the context below.
+    If the context doesn't contain the answer, say "I don't know".
+
+    Context:
+    {context}
+
+    Question: {question}
+    Answer:"""</span>
+
+    <span class="cm"># 3. generate</span>
+    <span class="kw">return</span> llm.<span class="fn">complete</span>(prompt)</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🧪</span> Practice Questions</h2>
+    <button class="reveal-all-btn" onclick="revealAll('w10')">Reveal All Answers</button>
+    <div class="quiz-grid">
+      <div class="quiz-item">
+        <div class="quiz-q">1. Why use cosine similarity instead of Euclidean distance for text embeddings?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">For text, semantic meaning is captured by the <em>direction</em> of the embedding vector — its magnitude is usually an artefact of token count or norm rather than meaning. Cosine ignores magnitude and compares direction, so "dog" and "the dog" come out similar even if their raw norms differ.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">2. What's the most common cause of "I got a dimension-mismatch error" when upserting to Pinecone?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">Mismatch between the encoder's output dimension and the index's <code>dimension</code> parameter. Either the index was created for a different model, or someone switched encoder. Fix: recreate the index with the right dimension or swap the encoder.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">3. How does RAG reduce LLM hallucinations?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">By inserting retrieved, source-of-truth context into the prompt, the model is biased toward answering from that context rather than from its (possibly outdated or wrong) parametric memory. With a "say I don't know if absent" instruction, the model can also abstain.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">4. What is a namespace in Pinecone and when would you use one?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">A logical partition <em>within</em> an index. Queries can target a specific namespace, isolating tenants or document collections without provisioning a separate index. Useful for multi-tenant apps or per-user document stores.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">5. Why store the original text in <code>metadata</code> rather than re-decoding the vector?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">Embedding is a lossy one-way map — you can't invert a vector back to its source text. Storing the text in metadata is the only way to return readable results to the user (and to feed back into an LLM as context).</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">6. RAG retrieved an irrelevant chunk. What are the usual culprits?</div>
+        <button class="reveal-btn" onclick="reveal(this)">Show Answer</button>
+        <div class="quiz-a">Encoder mismatch with the domain (e.g. generic model on legal text), chunks too large or too small, missing metadata filters, or the query is genuinely ambiguous. Common fixes: switch to a domain-tuned encoder, re-chunk with overlap, add hybrid (sparse + dense) retrieval, or rerank top-K with a cross-encoder.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<script>
+function showPanel(id, btn) {
+  document.querySelectorAll('.workshop-panel').forEach(p => p.classList.remove('visible'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const panel = document.getElementById(id);
+  if (panel) panel.classList.add('visible');
+  if (btn) btn.classList.add('active');
+  history.replaceState(null, null, '#' + id);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function reveal(btn) {
+  const item = btn.closest('.quiz-item');
+  item.classList.add('revealed');
+  btn.style.display = 'none';
+}
+
+function revealAll(panelId) {
+  document.querySelectorAll('#' + panelId + ' .quiz-item').forEach(item => {
+    item.classList.add('revealed');
+    const btn = item.querySelector('.reveal-btn');
+    if (btn) btn.style.display = 'none';
+  });
+}
+
+window.addEventListener('load', () => {
+  const hash = window.location.hash.substring(1);
+  if (hash) {
+    const tab = document.querySelector('.nav-tab.' + hash);
+    if (tab) showPanel(hash, tab);
+  }
+});
+</script>
+</body>
+</html>

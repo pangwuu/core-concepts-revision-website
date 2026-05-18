@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COMP5046 Revision Dashboard</title>
+    <title>COMP5046 Unified Revision Guide</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header>
     <div class="container header-content">
-        <h1>COMP5046 Revision Hub</h1>
+        <h1>COMP5046 Unified Revision Hub</h1>
         <button id="download-all-btn" class="btn-download" onclick="downloadAllResources()">
             <span style="margin-right: 0.5rem;">📥</span> Download All Resources
         </button>
@@ -95,6 +95,28 @@
             <div class="week-title">Agents</div>
             <div class="week-summary">Autonomous systems that use LLMs for reasoning, planning, and tool execution.</div>
         </a>
+    </div>
+
+    <div style="margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 2rem;">
+        <h2>Interactive Workshop Notes</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Detailed implementations, code snippets, and interactive quizzes from the weekly workshops.</p>
+        <div class="dashboard-grid">
+            <a href="workshops.html#w2" class="week-card">
+                <div class="week-number">Workshops 2-4</div>
+                <div class="week-title">Traditional NLP & RNNs</div>
+                <div class="week-summary">Scikit-Learn classification, PyTorch fundamentals, and character-level RNN implementations.</div>
+            </a>
+            <a href="workshops.html#w5" class="week-card">
+                <div class="week-number">Workshops 5-7</div>
+                <div class="week-title">Deep Learning & Seq2Seq</div>
+                <div class="week-summary">Keras LSTMs, GPT-2 decoding strategies, and Encoder-Decoder translation with Attention.</div>
+            </a>
+            <a href="workshops.html#w9" class="week-card">
+                <div class="week-number">Workshops 9-10</div>
+                <div class="week-title">Modern LLM Systems</div>
+                <div class="week-summary">HuggingFace Transformers pipeline and Vector Databases (Pinecone) for RAG systems.</div>
+            </a>
+        </div>
     </div>
 
     <div style="margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 2rem;">
